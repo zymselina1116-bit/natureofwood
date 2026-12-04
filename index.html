@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature of Wood — Pacific Rim Japan Stage 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PALETTE — hinoki paper · sugi bark · sumi ink · urushi
+   ========================================================= */
+:root{
+  --paper:#f3ede3; --paper-2:#ebe2d3; --hinoki:#dcc9ab; --sugi:#8a6a4a; --bark:#5b4330;
+  --ink:#1f1b17; --ink-soft:#4a423a; --line:rgba(31,27,23,.14); --accent:#a2553a;
+  --serif:"Cormorant Garamond","Shippori Mincho",serif; --mincho:"Shippori Mincho","Cormorant Garamond",serif;
+  --sans:"Inter","Zen Kaku Gothic New",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.24,1); --ease-out:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.76,0,.24,1); --nav-h:72px;
+}
+html[lang="ja"]{--serif:"Shippori Mincho",serif;--sans:"Zen Kaku Gothic New",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.3;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.0035 0.09' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 0.29  0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--hinoki);color:var(--ink)}
+main,footer,header{position:relative;z-index:1}
+.wrap{width:min(1240px,100% - 64px);margin-inline:auto}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--sugi);font-weight:500}
+html[lang="ja"] .eyebrow{letter-spacing:.2em}
+
+/* ---------- NAV ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--hinoki),var(--sugi),var(--bark));z-index:60}
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;display:flex;align-items:center;transition:transform .6s var(--ease-out),background .5s var(--ease)}
+.nav.scrolled,.nav.solid{background:rgba(243,237,227,.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
+.nav.hidden{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:30px;height:30px;transition:transform 1.2s var(--ease-out)}
+.brand:hover svg{transform:rotate(90deg)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-family:var(--serif);font-weight:600;font-size:17px}
+.brand-text span{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.links{display:flex;gap:30px;list-style:none;position:relative}
+.links a{font-size:12px;letter-spacing:.14em;text-transform:uppercase;position:relative;padding:6px 0;color:var(--ink-soft);transition:color .4s;white-space:nowrap}
+html[lang="ja"] .links a{letter-spacing:.1em;font-size:13px}
+.links a:hover,.links a.active{color:var(--ink)}
+.links .num{font-family:var(--serif);font-style:italic;font-size:11px;margin-right:6px;color:var(--sugi);letter-spacing:0}
+.links .ind{position:absolute;bottom:-2px;height:1px;background:var(--ink);transition:transform .7s var(--ease-out),width .7s var(--ease-out),opacity .4s;pointer-events:none}
+.nav-right{display:flex;gap:10px;align-items:center}
+.lang{position:relative;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:11.5px;letter-spacing:.08em}
+.lang button{position:relative;z-index:1;padding:6px 14px;border-radius:999px;transition:color .5s var(--ease)}
+.lang button[aria-pressed="true"]{color:var(--paper)}
+.lang .pill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--ink);transition:transform .6s var(--ease-out),width .6s var(--ease-out)}
+.menu-btn{display:none;width:36px;height:36px;position:relative}
+.menu-btn span{position:absolute;left:8px;right:8px;height:1px;background:var(--ink);transition:transform .5s var(--ease-out)}
+.menu-btn span:first-child{top:14px}.menu-btn span:last-child{top:21px}
+body.menu-open .menu-btn span:first-child{transform:translateY(3.5px) rotate(20deg)}
+body.menu-open .menu-btn span:last-child{transform:translateY(-3.5px) rotate(-20deg)}
+
+/* ---------- PAGE TRANSITION: shoji panels ---------- */
+.curtain{position:fixed;inset:0;z-index:70;pointer-events:none;display:grid;grid-template-columns:1fr 1fr}
+.curtain i{display:block;background:var(--bark);position:relative;overflow:hidden;transition:transform .75s var(--ease-io)}
+.curtain i::before{content:"";position:absolute;inset:0;opacity:.55;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='900'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.11' numOctaves='4' seed='4'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.13  0 0 0 0 0.08  0 0 0 -1.6 1.1'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");background-size:cover}
+.curtain i:first-child{transform:translateX(-101%);box-shadow:inset -1px 0 0 rgba(0,0,0,.25)}
+.curtain i:nth-of-type(2){transform:translateX(101%)}
+.curtain.close i{transform:none}
+.curtain .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--hinoki);font-family:var(--mincho);font-size:clamp(48px,8vw,96px);opacity:0;transition:opacity .35s var(--ease)}
+.curtain.close .lbl{opacity:1;transition-delay:.35s}
+.curtain .lbl small{display:block;text-align:center;font-family:var(--sans);font-size:11px;letter-spacing:.4em;text-transform:uppercase;margin-top:10px;opacity:.7}
+
+.view{min-height:100vh}
+[data-i18n],.i18n-block{transition:opacity .35s var(--ease),filter .35s var(--ease)}
+body.swapping main,body.swapping [data-i18n]{opacity:0;filter:blur(3px);transition:opacity .3s,filter .3s}
+
+/* ---------- COMMON ---------- */
+.page-head{padding:calc(var(--nav-h) + 110px) 0 70px}
+.page-head .idx{font-family:var(--serif);font-style:italic;color:var(--sugi);font-size:15px;display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.page-head .idx::after{content:"";width:90px;height:1px;background:var(--line)}
+.page-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,8vw,128px);line-height:.95;letter-spacing:-.02em}
+html[lang="ja"] .page-head h1{font-weight:600;font-size:clamp(44px,6vw,92px);letter-spacing:.06em;line-height:1.2}
+.page-head h1 .jp{display:block;font-family:var(--mincho);font-size:15px;letter-spacing:.5em;color:var(--sugi);margin-bottom:22px;font-weight:500}
+.page-head .lead{max-width:640px;margin-top:34px;color:var(--ink-soft);font-size:15.5px}
+.page-head .line{display:block;overflow:hidden}
+.page-head .line>span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease-out) .15s}
+.view.in .page-head .line>span{transform:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.sec-label{display:flex;align-items:center;gap:18px;margin:0 0 30px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-soft)}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec-label b{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0;color:var(--sugi);font-size:14px;text-transform:none}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;position:relative;border-bottom:1px solid var(--line);margin-bottom:70px}
+.tabs button{padding:16px 20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);transition:color .4s;text-align:left}
+html[lang="ja"] .tabs button{letter-spacing:.1em;font-size:13px}
+.tabs button.on{color:var(--ink)}
+.tabs button small{display:block;font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:0;text-transform:none;color:var(--sugi)}
+.tabs .bar{position:absolute;bottom:-1px;height:1px;background:var(--ink);transition:transform .7s var(--ease-out),width .7s var(--ease-out)}
+.fade-swap{transition:opacity .45s var(--ease),transform .6s var(--ease-out)}
+.fade-swap.out{opacity:0;transform:translateY(14px)}
+.link-line{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid currentColor;transition:gap .6s var(--ease-out)}
+.link-line:hover{gap:22px}
+
+/* ---------- HOME ---------- */
+.hero{min-height:100svh;display:grid;align-items:center;padding:calc(var(--nav-h) + 30px) 0 90px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;position:relative}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,9.4vw,148px);line-height:.92;letter-spacing:-.02em;margin-top:28px}
+html[lang="ja"] .hero h1{font-size:clamp(48px,7.4vw,112px);line-height:1.15;letter-spacing:.04em;font-weight:600}
+.hero h1 em{font-style:italic;color:var(--bark)}
+html[lang="ja"] .hero h1 em{font-style:normal}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--ease-out)}
+.view.in .hero h1 .line>span{transform:none}
+.view.in .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
+.hero .lede{margin-top:36px;max-width:480px;font-size:15px;color:var(--ink-soft);opacity:0;transform:translateY(14px);transition:1.2s var(--ease-out) .5s}
+.hero .meta{margin-top:44px;display:flex;gap:36px;flex-wrap:wrap;opacity:0;transition:1.2s var(--ease-out) .7s}
+.view.in .hero .lede,.view.in .hero .meta{opacity:1;transform:none}
+.hero .meta div{border-top:1px solid var(--ink);padding-top:12px;min-width:110px}
+.hero .meta small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--sugi)}
+.hero .meta b{font-family:var(--serif);font-weight:500;font-size:19px}
+.rings{position:relative;aspect-ratio:1;width:100%;max-width:540px;justify-self:end;transition:transform 1.2s var(--ease-out)}
+.rings svg{width:100%;height:100%;overflow:visible}
+.rings path{fill:none;stroke:var(--bark);stroke-width:.7;stroke-linecap:round;opacity:.75}
+.rings path.heart{stroke:var(--accent);stroke-width:1}
+.rings .crack{stroke:var(--sugi);opacity:.5}
+.vertical{position:absolute;right:-6px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:var(--mincho);font-size:15px;letter-spacing:.6em;color:var(--ink-soft);opacity:0;transition:opacity 1.6s var(--ease) 1s}
+.view.in .vertical{opacity:1}
+.seal{display:inline-block;margin-top:18px;width:22px;height:22px;border:1px solid var(--accent);color:var(--accent);font-size:11px;letter-spacing:0;line-height:20px;text-align:center}
+
+.chapters{padding:40px 0 140px}
+.chapter{display:grid;grid-template-columns:90px 1fr auto 60px;align-items:center;gap:30px;padding:34px 0;border-top:1px solid var(--line);position:relative;cursor:pointer}
+.chapter:last-child{border-bottom:1px solid var(--line)}
+.chapter .n{font-family:var(--serif);font-style:italic;color:var(--sugi);font-size:16px}
+.chapter h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,74px);line-height:1;transition:transform .8s var(--ease-out),color .5s}
+html[lang="ja"] .chapter h2{font-family:var(--mincho);font-weight:500;font-size:clamp(28px,3.6vw,52px)}
+.chapter h2 small{font-family:var(--mincho);font-size:14px;letter-spacing:.4em;color:var(--sugi);margin-left:18px;vertical-align:middle}
+.chapter p{font-size:13px;color:var(--ink-soft);max-width:300px;text-align:right}
+.chapter .go{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .5s,transform .7s var(--ease-out),border-color .5s;justify-self:end}
+.chapter:hover h2{transform:translateX(18px)}
+.chapter:hover .go{background:var(--ink);border-color:var(--ink);transform:rotate(-45deg)}
+.chapter:hover .go svg{stroke:var(--paper)}
+.float-img{position:fixed;left:0;top:0;width:280px;aspect-ratio:4/5;pointer-events:none;z-index:40;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .4s var(--ease),transform .6s var(--ease-out)}
+.float-img.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.float-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:opacity .4s}
+
+.overview{padding:60px 0 120px}
+.ov-grid{display:grid;grid-template-columns:200px 1fr 1fr;gap:40px}
+.ov-grid .lead{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.45;font-weight:400;grid-column:2/4}
+html[lang="ja"] .ov-grid .lead{font-size:clamp(19px,1.8vw,25px);line-height:1.95;font-weight:500}
+.ov-grid p.body{color:var(--ink-soft);font-size:15px}
+.ov-grid p.body:first-of-type{grid-column:2}
+.stats{grid-column:2/4;display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px;border-top:1px solid var(--ink)}
+.stat{padding:26px 0 0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(48px,5.4vw,84px);line-height:1}
+.stat span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sugi)}
+.strip{margin:0 0 140px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.strip-track{display:flex;gap:14px;width:max-content;animation:marquee 110s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip img{height:240px;width:auto;transition:filter .6s,transform .8s var(--ease-out);cursor:pointer}
+.strip img:hover{filter:none;transform:translateY(-6px)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- FIELD TRIP ---------- */
+.region-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-bottom:80px;align-items:end}
+.region-intro h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6vw,96px);line-height:1}
+html[lang="ja"] .region-intro h2{font-family:var(--mincho);font-weight:500;font-size:clamp(40px,5vw,72px)}
+.region-intro h2 small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--sugi);margin-top:14px}
+.region-intro p{color:var(--ink-soft);font-size:15px}
+.day{display:grid;grid-template-columns:220px 1fr;gap:50px;padding:60px 0;border-top:1px solid var(--line)}
+.day-date{position:sticky;top:calc(var(--nav-h) + 30px);align-self:start}
+.day-date .d{font-family:var(--serif);font-weight:400;font-size:64px;line-height:1}
+.day-date .d small{font-size:22px;color:var(--sugi)}
+.day-date .w{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sugi);margin-top:8px}
+.day-date h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.3;margin-top:18px}
+html[lang="ja"] .day-date h3{font-family:var(--mincho);font-size:17px;font-weight:600}
+.sched{list-style:none}
+.sched li{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;position:relative;transition:padding .5s var(--ease-out),background .4s}
+.sched li .t{font-family:var(--serif);font-style:italic;color:var(--sugi);font-size:15px;white-space:nowrap}
+html[lang="ja"] .sched li .t{font-family:var(--sans);font-style:normal;font-size:13px}
+.sched li.has{cursor:pointer}
+.sched li.has .x{color:var(--ink)}
+.sched li.has .x b{font-weight:600}
+.sched li.has::after{content:"→";position:absolute;right:6px;top:14px;color:var(--sugi);opacity:0;transform:translateX(-8px);transition:.5s var(--ease-out)}
+.sched li.has:hover{padding-left:12px;background:rgba(220,201,171,.18)}
+.sched li.has:hover::after{opacity:1;transform:none}
+.sched li .x small{display:block;color:var(--ink-soft);font-size:13px;margin-top:2px}
+.sched li .cam{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:10.5px;letter-spacing:.12em;color:var(--sugi);text-transform:uppercase;vertical-align:middle}
+.day-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:34px}
+.mini{cursor:pointer}
+.mini .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+.mini .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease-out),opacity .45s}
+.mini .ph img.alt{opacity:0}.mini .ph img.alt.show{opacity:1}
+.mini:hover .ph img{transform:scale(1.05)}
+.mini .ticks{position:absolute;left:12px;right:12px;top:10px;z-index:3;display:flex;gap:4px;opacity:0;transition:opacity .4s}
+.mini:hover .ticks{opacity:1}
+.mini .ticks i{flex:1;height:2px;background:rgba(255,255,255,.35)}
+.mini .ticks i.on{background:#fff}
+.mini .cnt{position:absolute;right:12px;bottom:10px;z-index:2;font-size:10.5px;letter-spacing:.1em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.mini h4{font-family:var(--serif);font-weight:500;font-size:19px;margin-top:12px;line-height:1.25}
+html[lang="ja"] .mini h4{font-family:var(--mincho);font-size:15px;font-weight:600}
+.mini span{font-size:11px;letter-spacing:.12em;color:var(--sugi);text-transform:uppercase}
+
+/* ---------- SPECIAL CLASS ---------- */
+.classes{list-style:none;border-top:1px solid var(--ink)}
+.cls{border-bottom:1px solid var(--line);cursor:pointer}
+.cls-row{display:grid;grid-template-columns:70px 150px 1fr 220px 40px;gap:24px;align-items:baseline;padding:28px 0;transition:padding .6s var(--ease-out)}
+.cls:hover .cls-row{padding-left:14px}
+.cls .n{font-family:var(--serif);font-style:italic;color:var(--sugi)}
+.cls .dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.cls h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.4vw,34px);line-height:1.15}
+html[lang="ja"] .cls h3{font-family:var(--mincho);font-weight:600;font-size:clamp(18px,1.7vw,24px)}
+.cls .host{font-size:13px;color:var(--ink-soft)}
+.cls .pm{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform .6s var(--ease-out),background .4s}
+.cls.open .pm{transform:rotate(45deg);background:var(--ink)}
+.cls.open .pm svg{stroke:var(--paper)}
+.cls-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--ease-out)}
+.cls.open .cls-body{grid-template-rows:1fr}
+.cls-body>div{overflow:hidden}
+.cls-inner{display:grid;grid-template-columns:244px 1fr 1fr;gap:24px;padding:0 0 36px}
+.cls-inner p{color:var(--ink-soft);font-size:15px;grid-column:2}
+.cls-inner .thumbs-row{grid-column:3;display:flex;gap:8px;flex-wrap:wrap;align-content:flex-start}
+.cls-inner .thumbs-row img{width:86px;height:86px;object-fit:cover;cursor:pointer;transition:transform .5s var(--ease-out)}
+.cls-inner .thumbs-row img:hover{transform:scale(1.06)}
+.cls-inner .thumbs-row .none{font-size:12px;color:var(--sugi);letter-spacing:.08em}
+.cls-inner .tag{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:4px 10px;margin-top:14px}
+
+/* ---------- PEOPLE ---------- */
+.faculty-names{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px;margin-bottom:40px}
+.faculty-names div{padding:16px 0;border-bottom:1px solid var(--line)}
+.faculty-names b{display:block;font-family:var(--serif);font-weight:500;font-size:22px}
+html[lang="ja"] .faculty-names b{font-family:var(--mincho);font-size:17px;font-weight:600}
+.faculty-names span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--sugi)}
+.masonry{columns:4 220px;column-gap:16px}
+.masonry figure{break-inside:avoid;margin-bottom:16px;overflow:hidden;cursor:pointer;position:relative;background:var(--hinoki)}
+.masonry img{width:100%;height:auto;transition:filter 1s var(--ease),transform 1.4s var(--ease-out)}
+.masonry figure:hover img{transform:scale(1.03)}
+.teams{display:grid;grid-template-columns:repeat(2,1fr);gap:0 50px;margin-bottom:110px}
+.team{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.team .n{font-family:var(--serif);font-style:italic;color:var(--sugi);font-size:15px;padding-top:4px}
+.team h4{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.2}
+.team ul{list-style:none;margin-top:10px}
+.team li{display:flex;justify-content:space-between;gap:14px;font-size:14px;padding:3px 0}
+.team li i{font-style:normal;font-size:11px;letter-spacing:.1em;color:var(--sugi);text-transform:uppercase;text-align:right}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pair{cursor:pointer}
+.pair .ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--hinoki)}
+.pair .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1s var(--ease),opacity .45s,transform 1.4s var(--ease-out)}
+.pair .ph img.alt{opacity:0}.pair .ph img.alt.show{opacity:1}
+.pair:hover .ph img{filter:none;transform:scale(1.04)}
+.pair .ticks{position:absolute;left:10px;right:10px;top:8px;z-index:3;display:flex;gap:4px;opacity:0;transition:opacity .4s}
+.pair:hover .ticks{opacity:1}
+.pair .ticks i{flex:1;height:2px;background:rgba(255,255,255,.35)}
+.pair .ticks i.on{background:#fff}
+.pair .cap{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;letter-spacing:.08em;color:var(--ink-soft)}
+.pair .cap b{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--sugi)}
+
+/* team index */
+.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:60px;align-items:start}
+.tx-list{list-style:none;position:relative;border-top:1px solid var(--ink)}
+.tx-list li{display:grid;grid-template-columns:48px 1fr auto;align-items:baseline;gap:6px 14px;padding:20px 10px 20px 18px;border-bottom:1px solid var(--line);cursor:pointer;position:relative;z-index:1;transition:padding .6s var(--ease-out),color .4s}
+.tx-list li .n{font-family:var(--serif);font-style:italic;color:var(--sugi);font-size:15px}
+.tx-list li .nm{font-family:var(--serif);font-weight:500;font-size:clamp(24px,2.3vw,34px);line-height:1.1;color:var(--ink-soft);transition:color .4s,transform .7s var(--ease-out)}
+.tx-list li .who{grid-column:2;font-size:12.5px;letter-spacing:.06em;color:var(--sugi)}
+.tx-list li .th{grid-row:1/3;grid-column:3;width:0;height:52px;overflow:hidden;opacity:0;transition:width .6s var(--ease-out),opacity .4s}
+.tx-list li .th img{width:78px;height:52px;object-fit:cover}
+.tx-list li.on .nm{color:var(--ink);transform:translateX(8px)}
+.tx-list li.on .th{width:78px;opacity:1}
+.tx-mark{position:absolute;left:0;top:0;width:100%;background:rgba(220,201,171,.32);border-left:2px solid var(--accent);transition:transform .7s var(--ease-out),height .7s var(--ease-out);z-index:0;pointer-events:none}
+.tx-stage{position:sticky;top:calc(var(--nav-h) + 30px)}
+.tx-photo{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--hinoki);cursor:zoom-in}
+.tx-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease),transform 1.6s var(--ease-out)}
+.tx-photo img.on{opacity:1;transform:scale(1)}
+.tx-photo img.on.swap{opacity:.25}
+.tx-big{position:absolute;right:18px;bottom:6px;font-family:var(--serif);font-weight:400;font-size:96px;line-height:1;color:rgba(255,255,255,.9);text-shadow:0 2px 24px rgba(0,0,0,.25);pointer-events:none}
+.tx-open{position:absolute;left:16px;bottom:16px;background:rgba(243,237,227,.92);padding:8px 14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:.5s var(--ease-out)}
+.tx-photo:hover .tx-open{opacity:1;transform:none}
+.tx-info{padding-top:24px}
+.tx-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tx-head h3{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.tx-head span{font-family:var(--serif);font-style:italic;color:var(--sugi)}
+.tx-mem{list-style:none}
+.tx-mem li{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tx-mem b{font-family:var(--serif);font-weight:500;font-size:21px}
+html[lang="ja"] .tx-mem b{font-family:var(--mincho);font-size:16px;font-weight:600}
+.tx-mem i{font-style:normal;font-size:12px;color:var(--ink-soft);text-align:right;align-self:center}
+.tx-thumbs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.tx-thumbs button{width:72px;height:48px;opacity:.5;outline:1px solid transparent;outline-offset:2px;transition:opacity .4s,outline-color .4s}
+.tx-thumbs button img{width:100%;height:100%;object-fit:cover}
+.tx-thumbs button.on,.tx-thumbs button:hover{opacity:1;outline-color:var(--ink)}
+@media (max-width:980px){.tx{grid-template-columns:1fr;gap:30px}.tx-stage{position:relative;top:0;order:-1}.tx-big{font-size:64px}}
+
+/* ---------- FILMS ---------- */
+.film-main{position:relative;aspect-ratio:16/9;background:#14110e;overflow:hidden;cursor:pointer}
+.film-main img,.film-card .poster img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:transform 2s var(--ease-out),opacity 1s}
+.film-main:hover img{transform:scale(1.035);opacity:.66}
+.film-main iframe,.film-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;display:grid;place-items:center;pointer-events:none}
+.play svg.ring{position:absolute;inset:0;animation:spin 22s linear infinite}
+.play svg.ring text{font-size:8.6px;letter-spacing:3.2px;fill:var(--paper);font-family:var(--sans);text-transform:uppercase}
+.play .tri{width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;transition:transform .7s var(--ease-out)}
+.film-main:hover .play .tri,.film-card:hover .play .tri{transform:scale(1.18)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.film-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:26px;flex-wrap:wrap}
+.film-meta h3{font-family:var(--serif);font-weight:400;font-size:32px}
+html[lang="ja"] .film-meta h3{font-family:var(--mincho);font-weight:600;font-size:23px}
+.films-more{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin:90px 0 140px}
+.film-card .poster{position:relative;aspect-ratio:16/9;overflow:hidden;background:#14110e;cursor:pointer}
+.film-card:hover .poster img{transform:scale(1.04);opacity:.62}
+.film-card .play{width:84px;height:84px}
+.film-card .play svg.ring text{font-size:11px;letter-spacing:3px}
+.film-card .play .tri{width:36px;height:36px}
+.film-card h4{font-family:var(--serif);font-weight:500;font-size:22px;margin-top:16px}
+html[lang="ja"] .film-card h4{font-family:var(--mincho);font-size:17px;font-weight:600}
+.film-card p{font-size:13px;color:var(--ink-soft);margin-top:4px}
+
+/* ---------- next-page footer & footer ---------- */
+.next-page{display:block;padding:90px 0;border-top:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden}
+.next-page small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sugi)}
+.next-page h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,110px);line-height:1;margin-top:10px;transition:transform .9s var(--ease-out)}
+html[lang="ja"] .next-page h2{font-family:var(--mincho);font-weight:500;font-size:clamp(36px,5vw,76px)}
+.next-page:hover h2{transform:translateX(24px)}
+footer{padding:90px 0 40px;background:var(--ink);color:var(--paper);overflow:hidden}
+.foot-big{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,210px);line-height:.85;letter-spacing:-.03em;white-space:nowrap}
+.foot-big em{color:var(--hinoki)}
+.foot-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:60px;padding-top:24px;border-top:1px solid rgba(243,237,227,.18);font-size:12px;letter-spacing:.06em;color:rgba(243,237,227,.6)}
+.foot-row a:hover{color:var(--paper)}
+
+/* ---------- VIEWER ---------- */
+.viewer{position:fixed;inset:0;z-index:80;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) min(460px,38vw)}
+.viewer .stage{position:relative;background:#12100d;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease-out)}
+.viewer .panel{background:var(--paper);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform 1s var(--ease-out) .05s;position:relative}
+.viewer.open{pointer-events:auto}
+.viewer.open .stage{clip-path:inset(0 0 0 0)}
+.viewer.open .panel{transform:none}
+.slides{position:absolute;inset:0;transition:opacity .35s}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease)}
+.slide.on{opacity:1}
+.slide .bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);transform:scale(1.1)}
+.slide img{position:absolute;inset:4% 6% 12%;width:88%;height:84%;object-fit:contain;transform:scale(1.03);transition:transform 6s var(--ease)}
+.slide.on img{transform:scale(1)}
+.slide.empty{background:var(--paper-2);display:grid;place-items:center}
+.slide.empty svg{position:absolute;inset:0;width:100%;height:100%}
+.slide.empty span{position:relative;font-family:var(--mincho);letter-spacing:.3em;color:var(--bark);font-size:14px;background:rgba(243,237,227,.88);padding:10px 18px}
+.slide iframe{position:absolute;inset:6% 4%;width:92%;height:84%;border:0}
+.stage .ctl{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;z-index:3;transition:background .4s,border-color .4s,transform .6s var(--ease-out)}
+.stage .ctl:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.stage .ctl.prev{left:24px}.stage .ctl.next{right:24px}
+.stage .ctl.prev:hover{transform:translateY(-50%) translateX(-4px)}
+.stage .ctl.next:hover{transform:translateY(-50%) translateX(4px)}
+.stage .hud{position:absolute;left:28px;right:28px;bottom:22px;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;color:#fff}
+.stage .counter{font-family:var(--serif);font-size:32px;font-weight:400;line-height:1;white-space:nowrap}
+.stage .counter small{font-size:15px;opacity:.6}
+.thumbs{position:relative;display:flex;gap:6px;overflow-x:auto;max-width:72%;scrollbar-width:none;padding:4px}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:58px;height:42px;opacity:.45;transition:opacity .4s;outline:1px solid transparent;outline-offset:2px}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button:hover{opacity:.85}
+.thumbs button.on{opacity:1;outline-color:#fff}
+.stage .vbar{position:absolute;left:0;top:0;height:2px;background:var(--hinoki);z-index:3;transition:width .8s var(--ease-out)}
+.panel .close{position:absolute;top:22px;right:22px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .6s var(--ease-out),background .4s}
+.panel .close:hover{transform:rotate(90deg);background:var(--paper-2)}
+.panel .inner{padding:90px 48px 60px;transition:opacity .3s}
+.panel .inner .eyebrow{display:flex;gap:16px;flex-wrap:wrap}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1;margin:16px 0 8px}
+html[lang="ja"] .panel h3{font-family:var(--mincho);font-weight:600;font-size:28px;line-height:1.4}
+.panel .alt{font-family:var(--mincho);color:var(--sugi);letter-spacing:.08em;font-size:14px}
+html[lang="ja"] .panel .alt{font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:0}
+.panel .desc{margin-top:26px;font-size:15px;color:var(--ink-soft);white-space:pre-line}
+.panel dl{margin-top:32px;display:grid;grid-template-columns:110px 1fr;border-top:1px solid var(--line)}
+.panel dt,.panel dd{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+.panel dt{letter-spacing:.18em;text-transform:uppercase;font-size:10.5px;color:var(--sugi);padding-top:15px}
+.panel .pn{display:flex;justify-content:space-between;margin-top:40px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.panel .pn button{display:flex;gap:10px;align-items:center;color:var(--ink-soft);transition:color .3s,gap .5s var(--ease-out)}
+.panel .pn button:hover{color:var(--ink);gap:16px}
+.panel .keys{margin-top:26px;font-size:11px;color:var(--sugi);letter-spacing:.06em}
+
+.cursor{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;z-index:100;mix-blend-mode:difference;background:#fff;transition:width .45s var(--ease-out),height .45s var(--ease-out),margin .45s var(--ease-out)}
+.cursor.big{width:56px;height:56px;margin:-28px 0 0 -28px}
+@media (hover:none){.cursor,.float-img{display:none}}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1080px){
+  .links{position:fixed;inset:0;background:var(--paper);flex-direction:column;justify-content:center;align-items:center;gap:26px;transform:translateY(-100%);transition:transform .8s var(--ease-out)}
+  .links a{font-size:15px}.links .ind{display:none}
+  body.menu-open .links{transform:none}
+  .menu-btn{display:block;z-index:2}.lang{z-index:2}
+}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .rings{max-width:330px;justify-self:center;order:-1;margin-bottom:-20px}
+  .vertical{display:none}
+  .ov-grid,.region-intro{grid-template-columns:1fr;gap:18px}
+  .ov-grid .lead,.ov-grid p.body:first-of-type,.stats{grid-column:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .chapter{grid-template-columns:50px 1fr 46px}.chapter p{display:none}
+  .day{grid-template-columns:1fr;gap:24px}
+  .day-date{position:static}
+  .cls-row{grid-template-columns:44px 1fr 30px}.cls .dt,.cls .host{display:none}
+  .cls-inner{grid-template-columns:1fr}.cls-inner p,.cls-inner .thumbs-row{grid-column:auto}
+  .teams{grid-template-columns:1fr}
+  .pairs{grid-template-columns:repeat(2,1fr)}
+  .faculty-names{grid-template-columns:1fr}
+  .films-more{grid-template-columns:1fr}
+  .viewer{grid-template-columns:minmax(0,1fr);grid-template-rows:56vh minmax(0,1fr)}
+  .viewer .stage{clip-path:inset(0 0 100% 0)}
+  .viewer .panel{transform:translateY(100%)}
+  .panel .inner{padding:36px 26px 60px}
+  .panel .close{position:fixed;top:14px;right:14px;background:var(--paper)}
+  .stage .ctl{width:42px;height:42px}.stage .ctl.prev{left:12px}.stage .ctl.next{right:12px}
+  .thumbs{display:none}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 40px)}
+  .sched li{grid-template-columns:1fr;gap:2px}
+  .brand-text span{display:none}
+  .strip img{height:160px}
+  .pairs{grid-template-columns:1fr 1fr;gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+
+/* =====================================================================
+   v3 — quiet, airy layer (reference: yokanka.com)
+   light warm-grey paper, no large solid fills, small spaced Mincho
+   ===================================================================== */
+:root{--paper:#edebe7;--paper-2:#e5e2dc;--hinoki:#d8ccb9;--sugi:#8f7d67;--bark:#5f4d3c;--ink:#2b2824;--ink-soft:#6f6a63;--line:rgba(43,40,36,.12)}
+body{letter-spacing:.03em}
+body::before{opacity:.1}
+.rv{transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+.rv.in{filter:none}
+/* nav: tiny, slash-separated */
+.nav{height:76px}
+.nav.scrolled,.nav.solid{background:rgba(237,235,231,.7);box-shadow:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.brand svg{width:24px;height:24px}
+.brand-text b{font-family:var(--mincho);font-weight:600;font-size:13px;letter-spacing:.32em;text-transform:uppercase}
+.brand-text span{font-size:9px;letter-spacing:.24em}
+.links{gap:0;align-items:center}
+.links li{display:flex;align-items:center}
+.links li+li::before{content:"/";color:#b9b2a8;margin:0 14px;font-size:11px;font-family:var(--serif)}
+.links a{font-size:10.5px;letter-spacing:.18em}
+html[lang="ja"] .links a{font-size:11.5px;letter-spacing:.12em}
+.links .num{display:none}
+.lang{border:0;padding:0;gap:6px}
+.lang .pill{display:none}
+.lang button{border:1px solid var(--line);padding:6px 15px;font-size:10.5px;letter-spacing:.14em;color:var(--ink-soft);transition:border-color .4s,color .4s}
+.lang button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+/* page heads: smaller, spaced Mincho */
+.page-head{padding:calc(var(--nav-h) + 120px) 0 80px;text-align:center}
+.page-head .idx{justify-content:center;font-family:var(--serif);font-style:normal;letter-spacing:.2em;font-size:12px}
+.page-head .idx::before{content:"(";}.page-head .idx::after{content:")";width:auto;height:auto;background:none}
+.page-head h1{font-family:var(--mincho);font-weight:500;font-size:clamp(30px,3.6vw,52px);letter-spacing:.22em;line-height:1.4}
+html[lang="ja"] .page-head h1{font-size:clamp(28px,3.2vw,46px);letter-spacing:.24em}
+.page-head h1 .jp{letter-spacing:.6em;font-size:12px;margin-bottom:18px}
+.page-head .lead{margin:28px auto 0;font-size:13.5px;line-height:2.2;letter-spacing:.06em}
+.tabs{justify-content:center;border-bottom-color:var(--line)}
+.tabs button{text-align:center}
+.region-intro h2{font-family:var(--mincho);font-weight:500;font-size:clamp(30px,3.4vw,48px);letter-spacing:.2em}
+.region-intro p{font-size:13.5px;line-height:2.2}
+.day-date .d{font-size:46px}
+.day-date h3{font-family:var(--mincho);font-size:16px;letter-spacing:.1em}
+.sched li{font-size:13.5px}
+.cls h3{font-family:var(--mincho);font-weight:500;font-size:clamp(18px,1.7vw,24px);letter-spacing:.08em}
+.tx-head h3{font-family:var(--mincho);font-weight:500;font-size:34px;letter-spacing:.12em}
+.tx-list li .nm{font-family:var(--mincho);font-size:clamp(19px,1.7vw,24px);letter-spacing:.08em}
+.film-main,.film-card .poster{background:var(--paper-2)}
+/* page change: soft paper dissolve instead of solid panels */
+.curtain{display:block;background:rgba(237,235,231,.94);opacity:0;transition:opacity .7s var(--ease);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.curtain i{display:none}
+.curtain.close{opacity:1}
+.curtain .lbl{color:var(--ink);font-size:clamp(28px,3vw,40px);letter-spacing:.3em}
+.curtain .lbl small{color:var(--sugi)}
+/* viewer: light stage */
+.viewer .stage{background:#e3e0da}
+.slide .bg{filter:blur(60px) saturate(.9);opacity:.55}
+.stage .ctl{border-color:rgba(43,40,36,.22);color:var(--ink);background:rgba(237,235,231,.5)}
+.stage .ctl:hover{background:rgba(237,235,231,.9);border-color:var(--ink)}
+.stage .hud{color:var(--ink)}
+.thumbs button.on{outline-color:var(--ink)}
+.stage .vbar{background:var(--ink)}
+/* footer: light */
+footer{background:transparent;color:var(--ink);border-top:1px solid var(--line);padding:80px 0 36px}
+.foot-big{font-family:var(--mincho);font-weight:500;font-size:clamp(40px,8vw,128px);letter-spacing:.16em;color:transparent;-webkit-text-stroke:1px rgba(43,40,36,.22);text-align:center}
+.foot-big em{font-style:normal;color:transparent}
+.foot-row{border-top-color:var(--line);color:var(--ink-soft);font-size:11px;letter-spacing:.12em}
+.foot-row a:hover{color:var(--ink)}
+.next-page{text-align:center}
+.next-page h2{font-family:var(--mincho);font-weight:500;font-size:clamp(28px,3.4vw,48px);letter-spacing:.2em}
+.next-page:hover h2{transform:none;letter-spacing:.26em}
+.next-page h2{transition:letter-spacing .9s var(--ease-out)}
+
+/* ---------- HOME v3 ---------- */
+.kv{position:relative;height:100svh;min-height:620px;overflow:hidden}
+.kv-head{position:absolute;top:calc(var(--nav-h) + 24px);left:0;right:0;text-align:center;z-index:5}
+.kv-head p{font-family:var(--mincho);font-size:14px;letter-spacing:.3em}
+.kv-head h1{font-family:var(--mincho);font-weight:500;font-size:clamp(26px,3vw,40px);letter-spacing:.42em;margin-top:6px;text-transform:uppercase;padding-left:.42em}
+.kv-head h1 span{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(6px);transition:opacity 1s var(--ease-out),filter 1s var(--ease-out),transform 1s var(--ease-out)}
+.view.in .kv-head h1 span{opacity:1;filter:none;transform:none}
+.kv-track{position:absolute;left:0;right:0;top:50%;height:min(48vh,440px);transform:translateY(-44%)}
+.kv-item{position:absolute;left:50%;top:0;height:100%;aspect-ratio:3/2;margin:0;cursor:pointer;transition:transform 1.3s var(--ease-out),filter 1.3s var(--ease-out),opacity 1.3s var(--ease-out);will-change:transform}
+.kv-item img{width:100%;height:100%;object-fit:cover;box-shadow:0 30px 60px -30px rgba(43,40,36,.35)}
+.kv-cap{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);z-index:5;display:grid;grid-template-columns:auto auto;gap:6px 18px;align-items:center;font-family:var(--mincho)}
+.kv-prog{grid-column:1/3;display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.1em;color:var(--ink-soft)}
+.kv-prog i{display:block;width:60px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.kv-prog i::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.kv-prog.run i::after{animation:kvbar var(--kv-dur,5s) linear forwards}
+@keyframes kvbar{to{transform:scaleX(1)}}
+.kv-name{border:1px solid var(--line);padding:6px 16px;font-size:13px;letter-spacing:.16em;min-width:220px;transition:opacity .5s}
+.kv-sub{font-size:11px;letter-spacing:.16em;color:var(--ink-soft);writing-mode:horizontal-tb;transition:opacity .5s}
+.kv-cap.swap .kv-name,.kv-cap.swap .kv-sub{opacity:0}
+.kv-scroll{position:absolute;right:26px;bottom:40px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:9px;letter-spacing:.3em;color:var(--ink-soft)}
+.kv-scroll span{writing-mode:vertical-rl}
+.kv-scroll i{width:1px;height:70px;background:var(--line);position:relative;overflow:hidden}
+.kv-scroll i::after{content:"";position:absolute;left:0;top:-70px;width:1px;height:70px;background:var(--ink);animation:drip 2.4s var(--ease) infinite}
+@keyframes drip{to{top:70px}}
+.kv-arrow{position:absolute;top:50%;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:rgba(237,235,231,.6);transition:border-color .4s,background .4s}
+.kv-arrow:hover{border-color:var(--ink);background:var(--paper)}
+.kv-arrow.l{left:4vw}.kv-arrow.r{right:4vw}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;margin-top:40px}
+.intro-ph{position:sticky;top:0;height:100vh;overflow:hidden}
+.intro-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.2s var(--ease),transform 2.4s var(--ease-out)}
+.intro-ph img.on{opacity:1;transform:none}
+.intro-txt{padding:34vh 7vw 30vh 6vw}
+.intro-txt .blk{margin-bottom:28vh;max-width:430px}
+.intro-txt .blk:last-child{margin-bottom:0}
+.intro-txt .eyebrow{font-family:var(--mincho);text-transform:none;letter-spacing:.24em;font-size:13px;color:var(--ink)}
+.intro-txt h2{font-family:var(--mincho);font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:.16em;line-height:1.9;margin-top:22px}
+.intro-txt p{font-family:var(--mincho);font-size:14px;line-height:2.4;letter-spacing:.1em;color:var(--ink-soft)}
+html[lang="en"] .intro-txt p{font-family:var(--serif);font-size:17px;line-height:1.9;letter-spacing:.02em}
+.intro-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 30px;margin-top:10px}
+.intro-stats div{border-top:1px solid var(--line);padding-top:12px}
+.intro-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:46px;line-height:1}
+.intro-stats span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sugi)}
+
+.chapters{padding:150px 0 130px}
+.chapters .ttl{text-align:center;margin-bottom:60px}
+.chapters .ttl p{font-family:var(--mincho);font-size:12px;letter-spacing:.3em;color:var(--ink-soft)}
+.chapters .ttl h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);letter-spacing:.18em;margin-top:6px}
+.chapter{grid-template-columns:70px 1fr 1fr 44px;gap:30px;padding:40px 0;border-top:1px solid var(--line)}
+.chapter .n{font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--ink-soft)}
+.chapter h2{font-family:var(--mincho);font-weight:500;font-size:clamp(20px,1.9vw,28px);letter-spacing:.14em}
+html[lang="ja"] .chapter h2{font-size:clamp(19px,1.7vw,25px)}
+.chapter h2 small{letter-spacing:.3em;font-size:12px}
+.chapter p{text-align:left;font-family:var(--mincho);font-size:13px;line-height:2.1;letter-spacing:.08em;max-width:none}
+.chapter .go{width:38px;height:38px}
+.chapter:hover h2{transform:translateX(10px)}
+.strip{margin:0 0 120px}
+.strip img{height:210px}
+@media (max-width:980px){
+  .kv-track{height:34vh}
+  .kv-name{min-width:0}
+  .kv-arrow{display:none}
+  .intro{grid-template-columns:1fr}
+  .intro-ph{position:relative;height:60vh}
+  .intro-txt{padding:60px 24px}
+  .intro-txt .blk{margin-bottom:70px}
+  .chapter{grid-template-columns:40px 1fr 38px}
+}
+@media (max-width:640px){
+  .kv-head h1{font-size:20px;letter-spacing:.22em;padding-left:.22em;white-space:nowrap}
+  .kv-head p{font-size:11px;letter-spacing:.2em}
+  .lang{flex-direction:row}
+  .lang button{padding:5px 10px;white-space:nowrap;writing-mode:horizontal-tb}
+  .kv-cap{width:86vw;grid-template-columns:1fr;justify-items:center;text-align:center}
+  .kv-prog{grid-column:1}
+  .kv-scroll{display:none}
+}
+@media (max-width:980px){.links li+li::before{display:none}}
+
+/* ---------- SPECIAL CLASS: vertical timeline ---------- */
+.tl{display:grid;grid-template-columns:minmax(260px,24%) 1fr;gap:6vw;align-items:start}
+.tl-nav{position:sticky;top:calc(var(--nav-h) + 30px);max-height:calc(100vh - var(--nav-h) - 60px);overflow:auto;scrollbar-width:none}
+.tl-nav ol{list-style:none;position:relative;padding:4px 0}
+.tl-nav ol::before{content:"";position:absolute;left:94px;top:0;bottom:0;width:1px;background:var(--line)}
+.tl-nav li{display:grid;grid-template-columns:82px 25px 1fr;align-items:baseline;padding:9px 0;cursor:pointer;color:var(--ink-soft);transition:color .5s}
+.tl-dt{font-family:var(--serif);font-size:11px;letter-spacing:.1em;text-align:right;padding-right:4px;white-space:nowrap}
+.tl-dot{justify-self:center;width:5px;height:5px;border-radius:50%;border:1px solid #b9b2a8;background:var(--paper);transform:translateY(-1px);transition:all .5s var(--ease-out)}
+.tl-nm{font-family:var(--mincho);font-size:12.5px;line-height:1.6;letter-spacing:.06em;transition:transform .6s var(--ease-out)}
+.tl-nav li:hover{color:var(--ink)}
+.tl-nav li.on{color:var(--ink)}
+.tl-nav li.on .tl-dot{background:var(--ink);border-color:var(--ink);transform:translateY(-1px) scale(1.6)}
+.tl-nav li.on .tl-nm{transform:translateX(4px)}
+.tl-it{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:end;padding-bottom:16vh}
+.tl-ph{position:relative;aspect-ratio:4/3;overflow:hidden;margin:0;cursor:zoom-in;background:var(--paper-2);clip-path:inset(6% 6% 6% 6%);transition:clip-path 1.4s var(--ease-out)}
+.tl-it.seen .tl-ph{clip-path:inset(0)}
+.tl-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s var(--ease),transform 1.6s var(--ease-out)}
+.tl-ph img.on{opacity:1;transform:none}
+.tl-ph:hover img.on{transform:scale(1.02)}
+.tl-cnt{position:absolute;right:14px;bottom:12px;font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:#fff;mix-blend-mode:difference}
+.tl-ph.empty{cursor:default;background:linear-gradient(115deg,rgba(216,204,185,.28),rgba(237,235,231,.1) 60%),repeating-linear-gradient(90deg,transparent 0 22px,rgba(143,125,103,.06) 22px 23px);border:1px solid var(--line);display:grid;place-items:center}
+.tl-ph-k{font-family:var(--serif);font-weight:400;font-size:clamp(90px,12vw,180px);color:transparent;-webkit-text-stroke:1px rgba(43,40,36,.18);line-height:1}
+.tl-ph-n{position:absolute;left:16px;bottom:12px;font-size:10.5px;letter-spacing:.16em;color:var(--sugi)}
+.tl-meta{font-size:11px;letter-spacing:.14em;color:var(--ink-soft);text-transform:uppercase}
+.tl-meta span{margin-right:10px;color:var(--sugi)}
+.tl-tx h3{font-family:var(--mincho);font-weight:500;font-size:clamp(20px,1.7vw,26px);line-height:1.6;letter-spacing:.08em;margin:14px 0 18px}
+.tl-d{font-size:13.5px;line-height:2.1;color:var(--ink-soft)}
+html[lang="ja"] .tl-d{font-family:var(--mincho);letter-spacing:.06em}
+.tl-h{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;letter-spacing:.06em;color:var(--sugi)}
+@media (max-width:1200px){.tl-it{grid-template-columns:1fr;gap:24px}}
+@media (max-width:980px){.tl{grid-template-columns:1fr}.tl-nav{display:none}.tl-it{padding-bottom:90px}}
+.tl{grid-template-columns:250px 1fr;gap:4vw}
+.tl-it{grid-template-columns:minmax(0,1fr) 250px;gap:36px;padding-bottom:20vh}
+.tl-ph{aspect-ratio:auto;height:min(74vh,720px)}
+.wrap.tl{max-width:none;padding-left:3.5vw;padding-right:3.5vw}
+@media (max-width:1200px){.tl-ph{height:auto;aspect-ratio:4/3}}
+
+/* ---------- v4: special class photos fill, larger type, bolder nav ---------- */
+.tl{grid-template-columns:280px minmax(0,1fr);gap:3vw}
+.wrap.tl{padding-right:0}
+.tl-it{display:block;position:relative;padding-bottom:14vh}
+.tl-ph{height:calc(100vh - var(--nav-h) - 40px);min-height:520px;aspect-ratio:auto;clip-path:inset(4% 0 4% 6%)}
+.tl-it.seen .tl-ph{clip-path:inset(0)}
+.tl-tx{position:absolute;right:3.5vw;bottom:calc(14vh + 28px);width:min(380px,34%);padding:26px 28px 24px;background:rgba(237,235,231,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tl-ph.empty+.tl-tx{background:transparent;backdrop-filter:none}
+.tl-cnt{left:22px;right:auto;bottom:18px;font-size:12px}
+.tl-dt{font-size:12.5px}
+.tl-nm{font-size:14.5px}
+.tl-nav ol::before{left:100px}.tl-nav li{grid-template-columns:88px 25px 1fr}
+.tl-meta{font-size:12px}
+.tl-tx h3{font-size:clamp(22px,1.9vw,28px)}
+.tl-d{font-size:15px;line-height:2}
+.tl-h{font-size:12.5px}
+/* nav */
+.links a{font-size:12.5px;font-weight:600;letter-spacing:.16em;color:var(--ink)}
+html[lang="ja"] .links a{font-size:13.5px;font-weight:600}
+.links li+li::before{font-size:13px;color:#a49c90}
+.brand-text b{font-size:14.5px;font-weight:600}
+.brand-text span{font-size:10px}
+.lang button{font-size:12px;font-weight:600}
+/* text a little larger everywhere */
+body{font-size:16px}
+.page-head .lead{font-size:15.5px}
+.page-head .idx{font-size:13px}
+.page-head h1 .jp{font-size:13px}
+.region-intro p{font-size:15.5px}
+.sched li{font-size:15.5px}
+.day-date h3{font-size:18px}
+.mini h4,.mini b{font-size:15px}
+.tabs button{font-size:13px}
+.kv-head p{font-size:15.5px}
+.kv-name{font-size:15px}.kv-sub{font-size:12.5px}.kv-prog{font-size:11.5px}
+.intro-txt p{font-size:15.5px}
+html[lang="en"] .intro-txt p{font-size:19px}
+.intro-txt .eyebrow{font-size:14.5px}
+.intro-stats span{font-size:12px}
+.chapters .ttl p{font-size:13.5px}
+.chapter .n{font-size:13.5px}
+.chapter h2 small{font-size:13.5px}
+.chapter p{font-size:14.5px}
+.tx-list li .who{font-size:14px}
+.tx-mem i,.tx-head span{font-size:13px}
+.sec-label{font-size:12.5px}
+.faculty-names span{font-size:13px}
+.foot-row{font-size:12.5px}
+.next-page .eb,.next-page small,.next-page p{font-size:12.5px}
+.vinfo p,.vinfo .desc{font-size:15px}
+@media (max-width:980px){.tl-ph{height:70vh;min-height:0;clip-path:none}.tl-tx{position:static;width:auto;padding:22px 0 0;background:none;backdrop-filter:none}.tl-it{padding-bottom:80px}}
+.wrap.tl{width:100%;max-width:none;padding-left:3.5vw;padding-right:0}
+
+/* ---------- FIELD TRIP: same timeline layout ---------- */
+#regionBody .tl{margin-top:40px}
+#regionBody{width:100vw;margin-left:calc(50% - 50vw)}
+#regionBody .region-intro{width:min(1240px,100% - 64px);margin-inline:auto}
+.trip-tl{width:100%;padding-left:3.5vw}
+.trip-tl .tl-nav li{grid-template-columns:88px 25px 1fr}
+.tl-cnt em{font-style:normal;margin-left:14px;letter-spacing:.08em}
+.trip-tl .tl-tx{width:min(440px,38%);max-height:calc(100% - 14vh - 60px);overflow:auto;scrollbar-width:thin}
+.tl-sched{list-style:none;margin-top:4px}
+.tl-sched li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.tl-sched li .t{font-family:var(--serif);font-size:12.5px;letter-spacing:.04em;color:var(--sugi)}
+.tl-sched li small{display:block;font-size:12px;color:var(--ink-soft)}
+.tl-sched li b{font-weight:600}
+.tl-sched li.has{cursor:pointer}
+.tl-sched li.has:hover .x{color:var(--bark)}
+.tl-sched li i{font-style:normal;font-size:11px;color:var(--sugi)}
+@media (max-width:980px){.trip-tl{padding:0 20px}.trip-tl .tl-tx{width:auto;max-height:none}}
+.tl-ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}
+.tl-ph video.on{opacity:1}
+.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#vThumbs button{position:relative}#vThumbs .vplay{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px;text-shadow:0 0 6px rgba(0,0,0,.6)}
+.film-main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#111}
+.booth{padding:40px 0 120px}
+.booth .ttl{text-align:center;margin-bottom:50px}
+.booth .ttl p{font-family:var(--mincho);font-size:13.5px;letter-spacing:.3em;color:var(--ink-soft)}
+.booth .ttl h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);letter-spacing:.18em;margin-top:6px}
+.booth-grid{columns:4 260px;column-gap:14px}
+.booth-grid figure{break-inside:avoid;margin:0 0 14px;position:relative;overflow:hidden;cursor:zoom-in}
+.booth-grid img{width:100%;display:block;transition:transform 1.2s var(--ease-out)}
+.booth-grid figure:hover img{transform:scale(1.04)}
+.booth-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:12px;letter-spacing:.08em;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.45));opacity:0;transition:opacity .5s}
+.booth-grid figure:hover figcaption{opacity:1}
+.booth-grid figcaption span{font-family:var(--serif);margin-right:8px;opacity:.85}
+.partners{padding:90px 0 100px;display:flex;justify-content:center}
+.partners img{width:min(160px,40vw);height:auto;filter:brightness(0);opacity:.82}
+@media (max-width:640px){.partners{padding:60px 0 70px}}
+#tabs{position:sticky;top:var(--nav-h);z-index:20;background:rgba(237,235,231,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.region-block{padding-top:60px}
+.region-block+.region-block{margin-top:40px;border-top:1px solid var(--line);padding-top:110px}
+.trip-tl .tl-nav{top:calc(var(--nav-h) + 96px);max-height:calc(100vh - var(--nav-h) - 130px)}
+.booth-more{text-align:center;margin-top:40px}
+.booth-more a{display:inline-block;border:1px solid var(--line);padding:12px 30px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;transition:border-color .4s,letter-spacing .6s var(--ease-out)}
+.booth-more a:hover{border-color:var(--ink);letter-spacing:.26em}
+.booth-more span{color:var(--sugi);font-family:var(--serif)}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(18,16,14,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:92vw;max-height:88vh;object-fit:contain;transition:opacity .35s;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.lb img.fade{opacity:.25}
+.lb-x{position:absolute;top:18px;right:22px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:24px;line-height:1}
+.lb-a{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px}
+.lb-a.l{left:24px}.lb-a.r{right:24px}
+.lb-x:hover,.lb-a:hover{background:rgba(255,255,255,.12)}
+.lb-c{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.75);font-family:var(--serif);font-size:13px;letter-spacing:.15em}
+/* perf */
+.tl-tx{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(237,235,231,.94)!important}
+#tabs{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(237,235,231,.96)!important}
+.curtain{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.tl-ph{clip-path:none!important;contain:paint}
+.tl-ph img,.tl-ph video{will-change:auto}
+.kv-item{transition:transform 1.1s var(--ease-out),opacity 1.1s var(--ease-out)}
+body::before{mix-blend-mode:normal;opacity:.05;transform:translateZ(0)}
+.tl-it{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.booth-grid figure,.masonry figure{content-visibility:auto;contain-intrinsic-size:auto 260px}
+#tabs{transition:top .6s var(--ease-out)}
+body.nav-hidden #tabs{top:0}
+.trip-tl .tl-nav{transition:top .6s var(--ease-out)}
+body.nav-hidden .trip-tl .tl-nav{top:110px}
+#tabs{background:var(--paper)!important;opacity:1!important;box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+/* optical centering: letter-spacing adds trailing space, so pad left by the same amount */
+.curtain .lbl{letter-spacing:.3em;padding-left:.3em;text-align:center}
+.curtain .lbl small{letter-spacing:.4em;padding-left:.4em;margin-left:-.3em}
+.page-head h1 .jp{padding-left:.6em}
+.page-head .idx{padding-left:.2em}
+.page-head h1 .line{padding-left:.22em}
+html[lang="ja"] .page-head h1 .line{padding-left:.24em}
+.chapters .ttl p,.booth .ttl p{padding-left:.3em}
+.chapters .ttl h2,.booth .ttl h2{padding-left:.18em}
+.next-page h2{padding-left:.2em}
+.next-page small{padding-left:.3em}
+.kv-head p{padding-left:.3em}
+.tabs button{padding-left:calc(20px + .18em)}
+.tabs .bar{left:0}
+.fac-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fac-grid figure{margin:0;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4}
+.fac-grid figure:first-child{grid-column:1/-1;aspect-ratio:16/8}
+.fac-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.fac-grid figure:hover img{transform:scale(1.03)}
+@media (max-width:760px){.fac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kv-track{top:calc(50% + 10px);height:min(60vh,580px);transform:translateY(-58%)!important}
+.kv-arrow{top:calc(47% - 22px)}
+.booth-grid{columns:auto!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,15vw,230px);grid-auto-flow:dense;gap:14px}
+.booth-grid figure{margin:0!important;height:100%}
+.booth-grid img{width:100%;height:100%;object-fit:cover}
+/* 8-photo bento: big square, two small, one wide / tall, wide, tall, wide */
+.booth-grid figure:nth-child(8n+1){grid-column:span 2;grid-row:span 2}
+.booth-grid figure:nth-child(8n+4){grid-column:span 2}
+.booth-grid figure:nth-child(8n+5){grid-row:span 2}
+.booth-grid figure:nth-child(8n+6){grid-column:span 2}
+.booth-grid figure:nth-child(8n+7){grid-row:span 2}
+.booth-grid figure:nth-child(8n+8){grid-column:span 2}
+@media (max-width:900px){.booth-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:42vw}
+  .booth-grid figure:nth-child(n){grid-column:auto;grid-row:auto}
+  .booth-grid figure:nth-child(3n+1){grid-column:span 2}}
+.booth-grid figure.t-w4h2{grid-column:span 4;grid-row:span 2}
+.booth-grid figure.t-w2h2{grid-column:span 2;grid-row:span 2}
+.booth-grid figure.t-w2h1{grid-column:span 2;grid-row:span 1}
+.booth-grid figure.t-w1h2{grid-column:span 1;grid-row:span 2}
+.booth-grid figure.t-w1h1{grid-column:span 1;grid-row:span 1}
+.booth-grid img{object-position:center 35%}
+.booth-grid{width:100vw;margin-left:calc(50% - 50vw);gap:6px;grid-auto-rows:clamp(160px,19vw,420px)}
+@media (max-width:900px){.booth-grid{grid-auto-rows:48vw}}
+html,body{overflow-x:clip}
+
+/* KV full-bleed slider */
+.kv{height:100svh;min-height:560px}
+.kv-track{top:var(--nav-h)!important;bottom:0;left:0;right:0;height:auto!important;transform:none!important;overflow:hidden}
+.kv-item{left:0!important;top:0;width:100%;height:100%;aspect-ratio:auto;transition:transform 1.2s var(--ease-io)!important}
+.kv-item img{box-shadow:none;object-position:center 45%}
+.kv-track::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(20,18,15,.55),rgba(20,18,15,0));pointer-events:none;z-index:20}
+.kv-cap{bottom:6vh;z-index:25;color:#f3efe8}
+.kv-name{border-color:rgba(243,239,232,.55);color:#f3efe8}
+.kv-sub,.kv-prog{color:rgba(243,239,232,.85)}
+.kv-prog i{background:rgba(243,239,232,.35)}.kv-prog i::after{background:#f3efe8}
+.kv-arrow{top:calc(50% + var(--nav-h)/2 - 22px)!important;z-index:26;border-color:rgba(243,239,232,.6);color:#f3efe8;background:rgba(20,18,15,.18)}
+.kv-arrow:hover{background:rgba(20,18,15,.4);border-color:#f3efe8}
+.kv-scroll{z-index:25;color:rgba(243,239,232,.85)}.kv-scroll i{background:rgba(243,239,232,.35)}.kv-scroll i::after{background:#f3efe8}
+@media (max-width:900px){.kv{height:78svh;min-height:420px}}
+
+/* taller nav */
+:root{--nav-h:100px}
+.nav{height:var(--nav-h)!important}
+@media (max-width:900px){:root{--nav-h:80px}}
+
+/* nav: slimmer, wider spread */
+:root{--nav-h:86px}
+@media (min-width:901px){.nav .wrap{width:calc(100% - 7vw);max-width:none}}
+@media (max-width:900px){:root{--nav-h:72px}}
+
+.brand-text,.brand-text *,.lang button{white-space:nowrap}
+@media (min-width:901px) and (max-width:1200px){.brand-text span{display:none}.links a{letter-spacing:.1em;font-size:11.5px}}
+
+:root{--nav-h:76px}
+@media (min-width:1201px){.links li+li::before{margin:0 clamp(18px,2vw,34px)}}
+@media (max-width:900px){:root{--nav-h:68px}}
+@media (min-width:1201px) and (max-width:1360px){.links li+li::before{margin:0 18px}}
+
+/* slightly bolder serif body text */
+html[lang="en"] .intro-txt p{font-weight:500;color:#5a534b}
+.intro-txt p{font-weight:600;color:#5a534b}
+.ov-grid .lead{font-weight:500}
+
+/* booth page: contained, original aspect ratios (masonry) */
+.booth-grid.all{display:block!important;width:auto!important;margin-left:0!important;columns:3!important;column-gap:16px}
+.booth-grid.all figure,.booth-grid.all figure[class]{display:block;height:auto!important;margin:0 0 16px!important;break-inside:avoid;grid-column:auto!important;grid-row:auto!important}
+.booth-grid.all img{height:auto!important;object-fit:contain!important;display:block}
+@media (max-width:900px){.booth-grid.all{columns:2!important;column-gap:10px}.booth-grid.all figure{margin-bottom:10px!important}}
+
+/* brand = icon + nav-font wordmark */
+.brand-text span{display:none!important}
+.brand-text b{font-family:var(--sans,inherit)!important;font-family:inherit!important;font-weight:600!important;font-size:12.5px!important;letter-spacing:.16em!important;text-transform:uppercase;color:var(--ink)}
+.brand svg{width:28px;height:28px}
+
+.intro-txt h2{letter-spacing:.05em!important;word-spacing:.11em}
+
+.booth-grid img[src*="gp-kickoff-workshop"]{object-position:center 70%!important}
+
+.curtain .lbl{white-space:nowrap}
+
+/* thank you list */
+.thanks{padding:140px 0 120px;text-align:center}
+.thanks .ttl{text-align:center}
+.thanks-lead{margin:28px 0 0;font-size:15px;letter-spacing:.08em;color:var(--ink-2,#5a534b)}
+.thanks-list{margin:40px auto 0;max-width:640px}
+.thanks-list ul{list-style:none;margin:0;padding:34px 0;position:relative}
+.thanks-list ul+ul::before{content:"";position:absolute;top:0;left:50%;width:48px;height:1px;background:currentColor;opacity:.35;transform:translateX(-50%)}
+.thanks-list li{font-family:var(--serif);font-size:clamp(19px,1.7vw,24px);letter-spacing:.05em;line-height:1.9;color:var(--ink)}
+.thanks-list li i{font-style:normal;font-family:var(--jp,inherit);font-size:.72em;letter-spacing:.14em;margin-left:.7em;opacity:.7}
+@media (max-width:900px){.thanks{padding:90px 0 80px}.thanks-list li i{display:block;margin:0}}
+
+.thanks .ttl p{font-family:var(--mincho);font-size:13.5px;letter-spacing:.3em;color:var(--ink-soft);padding-left:.3em}
+.thanks .ttl h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,52px);letter-spacing:.18em;margin-top:6px;padding-left:.18em}
+.thanks-lead{color:var(--ink-soft)!important}
+.thanks-list li i{font-family:var(--mincho)!important}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="float-img" id="floatImg"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#/" aria-label="Home">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1"><circle cx="20" cy="20" r="18.5"/><circle cx="20.6" cy="19.4" r="13.5"/><circle cx="21" cy="19" r="8.8"/><circle cx="21.3" cy="18.8" r="4.2"/><circle cx="21.4" cy="18.7" r="1" fill="#a2553a" stroke="none"/></svg>
+      <span class="brand-text"><b>Nature of Wood</b><span data-i18n="brandSub"></span></span>
+    </a>
+    <ul class="links" id="links"></ul>
+    <div class="nav-right">
+      <div class="lang" id="lang" role="group" aria-label="Language"><span class="pill"></span><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ja" aria-pressed="false">日本語</button></div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big">Nature <em>of</em> Wood</div>
+    <div class="foot-row"><span data-i18n="footCredit"></span><a href="#top" id="toTop"><span data-i18n="toTop"></span> ↑</a></div>
+    <div class="partners"><img src="img/partner-logo.png" alt="Tama Art University × ArtCenter"></div>
+  </div>
+</footer>
+
+<div class="curtain" id="curtain"><i></i><i></i><div class="lbl" id="curtainLbl"></div></div>
+
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="stage" id="stage">
+    <div class="vbar" id="vbar"></div>
+    <div class="slides" id="slides"></div>
+    <button class="ctl prev" id="vPrev" aria-label="Previous"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor"><path d="M15 6H1M6 1L1 6l5 5"/></svg></button>
+    <button class="ctl next" id="vNext" aria-label="Next"><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor"><path d="M1 6h14M10 1l5 5-5 5"/></svg></button>
+    <div class="hud"><div class="counter" id="vCount"></div><div class="thumbs" id="vThumbs"></div></div>
+  </div>
+  <aside class="panel" role="dialog" aria-modal="true">
+    <button class="close" id="vClose" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#1f1b17" stroke-width="1.2"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    <div class="inner" id="vInner"></div>
+  </aside>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs><path id="circ" d="M59,59 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs></svg>
+
+<script>
+/* =====================================================================
+   ✏️ CONTENT — every text is [English, 日本語].
+   Photos are file names inside img/full and img/thumb (same name in both).
+   Sources: Miro boards (Field Research Schedule, Kansai Trip, H&S Culture
+   Class, term schedule) + the shared Google Drive photo folders.
+   ===================================================================== */
+const C = {
+  film:{ youtubeId:"2uQU4Fxk2yQ" },              // Ruby's field trip film
+  moreFilms:[                                     // Google Drive videos — must be shared "Anyone with the link"
+    { drive:"1czxOYnlM-2m1mFI4-dopyufrIo5doBVm", poster:"teamlab-0444.jpg", title:["Field Trip — ELLEO","フィールドトリップ — ELLEO"], note:["Final presentation film · Selina + Leo","最終プレゼンテーション映像 · Selina + Leo"] },
+    { drive:"1Zb2hekoi4kvRX2Nroqlcph68dAU-5pzf", poster:"sunday-0681.jpg", title:["Research Trip — ELLEO","リサーチトリップ — ELLEO"], note:["Mid-term field research film","中間発表・フィールドリサーチ映像"] },
+  ],
+
+  /* ---------- places with photos (opened in the viewer) ---------- */
+  dest:{
+    teamlab:{ name:["teamLab Borderless","チームラボボーダレス"], type:["Immersive digital art","没入型デジタルアート"],
+      desc:["Our first morning in Tokyo: a borderless world of light, mirrors and moving images in Azabudai Hills — a counterpoint to the tactile wood we would meet later, and a lesson in how space, light and the body interact.","東京での最初の朝。麻布台ヒルズで、光と鏡と映像が境界なく続く世界を体験。のちに出会う「触れられる素材」としての木とは対照的に、空間・光・身体の関係を考える時間に。"],
+      photos:["gp-teamlab.jpg", "gp-teamlab1.jpg", "teamlab-0392.jpg","teamlab-0452.jpg","teamlab-0444.jpg","teamlab-0437.jpg","teamlab-0446.jpg","teamlab-0422.jpg","teamlab-0416.jpg", "teamlab-rebeccimg4491.jpg", "teamlab-rebeccimg4541.jpg", "teamlab-songheimg4314.jpg", "teamlab-songheimg4322.jpg"] },
+    kickoff:{ name:["Project Kick-off @ TUB","キックオフ @ TUB"], type:["Workshop","ワークショップ"],
+      desc:["ArtCenter and Tama Art University students meet for the first time at TUB, Tama's hub in Roppongi: everyone shares a wooden object, gives a three-minute self-introduction, and receives a sketchbook for the research trip.","六本木にある多摩美術大学の拠点 TUB で、アートセンターと多摩美の学生が初めて顔を合わせました。木のものを一つずつ紹介し、3分間の自己紹介をして、リサーチトリップ用のスケッチブックを受け取りました。"],
+      photos:["gp-kickoff-workshop.jpg", "hida-5261.jpg","kickoff-0484.jpg","mori-0594.jpg"] },
+    timestyle:{ name:["Tokyo Midtown — HIDA & TIME & STYLE","東京ミッドタウン — HIDA & TIME & STYLE"], type:["Furniture showrooms","家具ショールーム"],
+      desc:["A tour of the HIDA and TIME & STYLE showrooms at Tokyo Midtown in small groups — discovering inspiration and trying out a first research method.","東京ミッドタウンの HIDA と TIME & STYLE のショールームを少人数で見学。インスピレーションを探しながら、最初のリサーチ手法を試しました。"],
+      photos:["timestyle-0499.jpg","timestyle-0493.jpg","timestyle-0492.jpg","timestyle-0495.jpg","timestyle-0496.jpg", "timestyle-hidatinz307972.jpg", "timestyle-rebeccimg4588.jpg", "timestyle-ruby6j9a7016.jpg", "timestyle-selinaimg0499.jpg", "best-dustintinz307984.jpg"] },
+    mori:{ name:["Mori Art Museum — Ron Mueck","森美術館「ロン・ミュエク」展"], type:["Exhibition","展覧会"],
+      desc:["Iconic, huge figurative sculpture: Ron Mueck's exhibition at the Mori Art Museum (Apr 29 – Sep 23, 2026) — on scale, the body and the making of things by hand.","森美術館で開催されたロン・ミュエク展（2026年4月29日〜9月23日）。巨大で象徴的な人物彫刻を通して、スケール、身体、手でつくることについて考えました。"],
+      photos:["mori-0586.jpg","mori-0587.jpg","mori-0593.jpg","mori-0592.jpg","mori-0591.jpg", "best-dustinz308252.jpg", "mori-selinaimg0594.jpg", "mori-dustinz308235.jpg", "mori-dustinz308257.jpg", "mori-dustinz308260.jpg", "mori-dustinz308266.jpg", "mori-dustinz308277.jpg", "mori-rebeccimg4682.jpg", "mori-ruby6j9a7103.jpg", "mori-songheimg4441.jpg", "mori-songheimg4446.jpg"] },
+    yuhokan:{ name:["Arrival in Hida — HIDA Yuhokan Gallery","飛騨到着 — HIDA 遊朴館"], type:["Gallery","ギャラリー"],
+      desc:["After the Shinkansen and the JR line to Takayama, we checked in to Cup of Tea Ensemble (creative direction by Tama alum Kazuhiko Hayakawa, wood by HIDA) and visited HIDA's Yuhokan Gallery — furniture, aromatherapy and craft by architect Yoshifumi Nakamura and furniture designer Makoto Koizumi.","新幹線と JR を乗り継いで高山へ。多摩美 OB の早川和彦氏がクリエイティブディレクションを手がけ、HIDA の木を使ったホテル「Cup of Tea Ensemble」にチェックインし、HIDA の遊朴館を訪問。建築家・中村好文氏と家具デザイナー・小泉誠氏による家具やアロマ、工芸に触れました。"],
+      photos:["sunday-0677.jpg","sunday-0665.jpg","sunday-0653.jpg","sunday-0654.jpg","sunday-0681.jpg","sunday-0678.jpg", "yuhokan-ruby6j9a7127.jpg", "yuhokan-ruby6j9a7129.jpg", "yuhokan-ruby6j9a7130.jpg", "yuhokan-ruby6j9a7138.jpg", "yuhokan-sumiresumire3.jpg", "best-ruby18t1425218.jpg"] },
+    sanmachi:{ name:["Takayama Old Town — Sanmachi, Jinya & Yoshijima House","高山の古い町並み — さんまち・陣屋・吉島家"], type:["Historic district · free morning","歴史地区 · 自由散策"],
+      desc:["A free morning in Takayama: the red Nakabashi bridge, the Sanmachi merchant streets, Takayama Jinya, and a Meiji-era wooden townhouse with its courtyard garden — all of us together before class at Murahan.","高山での自由な午前。赤い中橋、さんまちの町並み、高山陣屋、そして中庭のある明治期の木造町家へ。村半での授業の前に、みんなで。"],
+      photos:["hida-5021.jpg","hida-5022.jpg","hida-5020.jpg", "sanmachi-dustinz309052.jpg", "sanmachi-rebeccimg5029.jpg"] },
+    takayama:{ name:["Takayama — first evening & Murahan tour", "高山 — 初日の夕方と村半見学"], type:["Town walk · Murahan", "町歩き · 村半"],
+      desc:["Our first evening in Takayama: the old merchant streets, lanterns and courtyard gardens, and a tour of Murahan — the renovated townhouse that became our classroom in Hida.", "高山での最初の夕方。古い町並み、灯り、中庭、そして飛騨での教室となった町家「村半」の見学。"],
+      photos:["arrive-allenz076214f42e.jpg", "arrive-dustinz308376.jpg", "arrive-dustinz308399.jpg", "arrive-dustinz308445.jpg", "arrive-inoriimg6599.jpg", "arrive-kyoka8.jpg", "arrive-kyoka9.jpg", "arrive-lingimg2302.jpg", "arrive-manamiimg8768.jpg", "arrive-manamiimg8778.jpg", "arrive-manamiimg8786.jpg", "arrive-mizuki76f99c5e4a.jpg", "arrive-rebeccimg4719.jpg", "arrive-rebeccimg4796.jpg", "arrive-selinaimg0665.jpg", "arrive-songheimg4533.jpg", "best-kyoka3.jpg", "best-lingimg2324.jpg", "best-selinaimg0654.jpg", "best-selinaimg0678.jpg", "best-songimg4539.jpg", "best-sumiresumire1.jpg"] },
+    d2121:{ name:["21_21 DESIGN SIGHT — Issey Miyake \"Paper Log\"", "21_21 DESIGN SIGHT — 三宅一生「Paper Log」"], type:["Exhibition", "展覧会"],
+      desc:["The Issey Miyake \"Paper Log\" and tiny-architecture exhibition (方丈記) in Tadao Ando's gallery at Tokyo Midtown.", "東京ミッドタウン、安藤忠雄設計のギャラリーで開かれた三宅一生「Paper Log」と方丈記の小さな建築の展示。"],
+      photos:["d2121-isseymby6j9a7078.jpg", "d2121-rebeccimg4615.jpg"] },
+    shitennoji:{ name:["Shitennōji Temple", "四天王寺"], type:["Temple", "寺院"],
+      desc:["Japan's oldest state-founded temple, first built in the 6th century by the carpenters who founded Kongō Gumi.", "6世紀、金剛組の祖となる大工によって建てられた日本最古の官寺。"],
+      photos:["gp-shitennoji.jpg", "shitennoji-ruby6j9a8537.jpg", "shitennoji-x6j9a8540.jpg", "shitennoji-x6j9a8541.jpg", "shitennoji-x6j9a8544.jpg", "shitennoji-x6j9a8546.jpg", "shitennoji-x6j9a8547.jpg", "shitennoji-x6j9a8548.jpg", "shitennoji-x6j9a8550.jpg", "shitennoji-x6j9a8551.jpg", "shitennoji-x6j9a8552.jpg", "shitennoji-x6j9a8553.jpg", "shitennoji-x6j9a8554.jpg", "shitennoji-x6j9a8556.jpg"] },
+    bamboo:{ name:["Bamboo Weaving with Tanabe Chikuunsai IV","四代 田辺竹雲斎 — 竹編み"], type:["Bamboo studio · workshop","竹工房 · ワークショップ"],
+      desc:["A visit to the master's home studio and a hands-on introduction to bamboo weaving.","竹工芸家の自宅スタジオを訪ね、竹編みの基礎を体験。"], photos:["bamboo-ruby6j9a8572.jpg", "bamboo-ruby6j9a8598.jpg", "bamboo-ruby6j9a8602.jpg", "bamboo-ruby6j9a8652.jpg", "bamboo-ruby6j9a8676.jpg", "bamboo-x6j9a8564.jpg", "bamboo-x6j9a8565.jpg", "bamboo-x6j9a8575.jpg", "bamboo-x6j9a8578.jpg", "bamboo-x6j9a8580.jpg", "bamboo-x6j9a8581.jpg", "bamboo-x6j9a8582.jpg", "bamboo-x6j9a8587.jpg", "bamboo-x6j9a8594.jpg", "bamboo-x6j9a8596.jpg", "bamboo-x6j9a8599.jpg", "bamboo-x6j9a8600.jpg", "bamboo-x6j9a8616.jpg", "bamboo-x6j9a8628.jpg", "bamboo-x6j9a8629.jpg", "bamboo-x6j9a8630.jpg", "bamboo-x6j9a8635.jpg", "bamboo-x6j9a8637.jpg", "bamboo-x6j9a8645.jpg", "bamboo-x6j9a8661.jpg", "bamboo-x6j9a8662.jpg", "bamboo-x6j9a8663.jpg", "bamboo-x6j9a8664.jpg", "bamboo-x6j9a8665.jpg", "bamboo-x6j9a8666.jpg", "bamboo-x6j9a8667.jpg", "bamboo-x6j9a8668.jpg", "bamboo-x6j9a8670.jpg", "bamboo-x6j9a8671.jpg", "bamboo-x6j9a8672.jpg", "bamboo-x6j9a8674.jpg", "bamboo-x6j9a8679.jpg", "bamboo-ximg4159.jpg"] },
+    koma:{ name:["Koma Workshop","Koma ワークショップ"], type:["Wood workshop","木工ワークショップ"],
+      desc:["A day at the Koma workshop: the train out of the city, a wood shop full of machines and hand tools, shaping a chair arm by hand, and the light going down over the workshop windows.","Koma の工房での一日。電車で郊外へ、機械と手道具が並ぶ木工場、手で椅子のアームを削り、工房の窓に夕日が差すまで。"], photos:["gp-koma.jpg", "gp-koma1.jpg", "oke-3594.jpg", "oke-3577.jpg", "oke-3634.jpg", "oke-3642.jpg", "oke-3631.jpg", "oke-3559.jpg", "oke-3554.jpg", "oke-3555.jpg", "oke-3572.jpg", "oke-3625.jpg", "oke-3621.jpg", "oke-3657.jpg", "oke-3662.jpg", "oke-3503.jpg", "oke-3505.jpg", "oke-3669.jpg", "oke-3670.jpg"] },
+    kongogumi:{ name:["Kongō Gumi — miyadaiku temple carpentry", "金剛組 — 宮大工の技"], type:["Private tour", "特別見学"],
+      desc:["A private tour of Kongō Gumi, the world's oldest company, and the joinery of Japanese temple carpentry.", "世界最古の企業・金剛組の特別見学。宮大工の継手・仕口に触れる。"],
+      photos:["kongogumi-ruby6j9a8694.jpg", "kongogumi-ruby6j9a8742.jpg", "kongogumi-x6j9a8691.jpg", "kongogumi-x6j9a8695.jpg", "kongogumi-x6j9a8699.jpg", "kongogumi-x6j9a8707.jpg", "kongogumi-x6j9a8711.jpg", "kongogumi-x6j9a8713.jpg", "kongogumi-x6j9a8716.jpg", "kongogumi-x6j9a8718.jpg", "kongogumi-x6j9a8722.jpg", "kongogumi-x6j9a8724.jpg", "kongogumi-x6j9a8729.jpg", "kongogumi-x6j9a8731.jpg", "kongogumi-x6j9a8732.jpg", "kongogumi-x6j9a8736.jpg", "kongogumi-x6j9a8745.jpg", "kongogumi-x6j9a8747.jpg", "kongogumi-x6j9a8748.jpg"] },
+    sagami:{ name:["SAGAMI Woodworking", "SAGAMI 木工"], type:["Wood workshop", "木工"],
+      desc:["A visit to a woodworking workshop in Sagami during the term.", "学期中に訪れた相模の木工工房。"],
+      photos:["sagami-yicongimg1369.jpg", "sagami-yicongimg1407.jpg"] },
+    kyoto:{ name:["Kyoto — Zen & Ghibli", "京都 — 禅とジブリ"], type:["City · Exhibition", "街歩き · 展覧会"],
+      desc:["Central Kyoto and the \"Zen & Ghibli\" immersive exhibition at the Kyoto City KYOCERA Museum of Art.", "京都中心部と、京都市京セラ美術館の「禅とジブリ」没入型展示。"],
+      photos:["gp-kyoto1.jpg", "gp-kyoto2.jpg"] },
+    aoyama:{ name:["Aoyama & Omotesando", "青山 & 表参道"], type:["Architecture walk", "建築散歩"],
+      desc:["Nezu Museum, Karimoku Research & Commons, and an architecture walk through Aoyama and Omotesando.", "根津美術館、カリモク リサーチ & コモンズ、そして青山・表参道の建築散歩。"],
+      photos:["gp-aoyama.jpg", "gp-omotesando.jpg", "gp-omotesando1.jpg"] },
+    shimokita:{ name:["Shimokitazawa — Moon Art Night", "下北沢 — ムーンアートナイト"], type:["Town · Art", "街 · アート"],
+      desc:["After the Shigeru Ban walking tour: Bonus Track and the inflatable art of Moon Art Night Shimokita.", "坂茂建築ツアーのあと、BONUS TRACK と下北沢ムーンアートナイトのインフレータブルアートへ。"],
+      photos:["gp-shimokitazawa-1.jpg"] },
+    shinkiba:{ name:["Shinkiba — wood town", "新木場 — 木の街"], type:["Timber district", "木材の街"],
+      desc:["Tokyo's historic timber district, home to lumber yards and wood companies.", "材木問屋や木の会社が集まる東京の木の街・新木場。"],
+      photos:["gp-shinkiba.jpg"] },
+    horiki:{ name:["Eriko Horiki Showroom — washi paper","堀木エリ子 ショールーム — 和紙"], type:["Washi paper · light","和紙 · 光"],
+      desc:["The Kyoto showroom of washi artist Eriko Horiki: large handmade paper surfaces lit from within, turning paper into architecture and light.","和紙作家・堀木エリ子の京都ショールーム。内側から光を受ける大きな手漉き和紙が、紙を建築と光に変える。"],
+      photos:["kyoto-z1862.jpg","kyoto-z1867.jpg","kyoto-z1868.jpg","kyoto-z1870.jpg","kyoto-z1873.jpg","kyoto-z1877.jpg","kyoto-z1884.jpg","kyoto-z1891.jpg","kyoto-z1903.jpg","kyoto-z1924.jpg"] },
+    gakusha:{ name:["HIDA Gakusha Wood School","HIDA 学舎（木工学校）"], type:["Woodworking school","木工学校"],
+      desc:["A technical training centre for students learning wood craft, together with HIDA's repair & sewing factory: workbenches, planes and stacks of local timber.","木工を学ぶ学生のための技術研修施設と、HIDA の修理・縫製工場を見学。作業台、鉋、積み上げられた地元の木材。"],
+      photos:["hida-7257.jpg","gakusha-0769.jpg","hida-5016.jpg","gakusha-0721.jpg","hida-9761.jpg", "gakusha-rubyimg2235.jpg", "gakusha-selinaimg0725.jpg", "gakusha-dustinz308542.jpg", "gakusha-kyokaimg5784.jpg", "gakusha-ruby6j9a7185.jpg", "best-ruby8t14252121.jpg"] },
+    hidafactory:{ name:["HIDA Furniture Factory & Showroom","HIDA 家具工場 & ショールーム"], type:["Factory · Showroom","工場・ショールーム"],
+      desc:["HIDA (Hida Sangyo), founded in 1920, is one of Japan's oldest furniture manufacturers and is known for its designer collaborations. The showroom shows collaborations with Sori Yanagi, Kenya Hara, Enzo Mari and others, in an interior designed by Kengo Kuma.","1920年創業の飛騨産業（HIDA）は、日本で最も歴史のある家具メーカーの一つで、デザイナーとの協働で知られています。ショールームでは柳宗理、原研哉、エンツォ・マーリらとのコラボレーションを、隈研吾氏による空間で見学しました。"],
+      photos:["gp-hida1.jpg", "gakusha-0719.jpg","gakusha-0718.jpg","gakusha-0729.jpg", "best-ruby8t14252145.jpg", "hidafactory-dustinz308571.jpg", "hidafactory-dustinz308594.jpg", "hidafactory-dustinz308604.jpg", "hidafactory-dustinz308623.jpg", "hidafactory-dustinz308638.jpg", "hidafactory-dustinz308694.jpg", "hidafactory-rebeccimg4839.jpg", "hidafactory-rebeccimg4842.jpg", "hidafactory-rebeccimg4843.jpg", "hidafactory-ruby6j9a7242.jpg", "hidafactory-ruby6j9a7265.jpg", "hidafactory-ruby6j9a7283.jpg", "hidafactory-allenzbb142662c7.jpg", "hidafactory-lingimg2423.jpg", "hidafactory-manamiimg8833.jpg", "best-ruby18t1425215.jpg", "best-dustinz308702.jpg"] },
+    moare:{ name:["MOARE — Wood Lighting Factory","MOARE — 木の照明工場"], type:["Factory tour","工場見学"],
+      desc:["A maker that conveys the warmth of wood and the beauty of light: thin wooden shades that glow when the lamp is on.","木の温もりと光の美しさを伝える照明メーカー。灯りをともすと、薄い木のシェードがやわらかく光ります。"],
+      photos:["tue-0804.jpg","tue-0803.jpg", "best-ruby8t14252138.jpg", "best-ruby8t14252140.jpg", "moare-dustinz308775.jpg", "moare-dustinz308798.jpg", "moare-lingimg2441.jpg", "moare-ruby6j9a7290.jpg", "moare-ruby6j9a7297.jpg", "moare-ruby6j9a7316.jpg", "moare-ruby6j9a7318.jpg", "moare-ruby6j9a7330.jpg", "moare-ruby6j9a7352.jpg", "moare-ruby6j9a7357.jpg", "best-dustinz308755.jpg"] },
+    fabcafe:{ name:["FabCafe Hida & HidaKuma Base","FabCafe Hida & ヒダクマ"], type:["Maker space","ものづくり拠点"],
+      desc:["HidaKuma's wood maker space and digital fablab in Hida-Furukawa's old town: material exploration, a lesson on hardwood saw-milling, drying and processing, and the experimental HidaKuma Base wooden building — followed by discussion & reflection.","飛騨古川の古い町並みにあるヒダクマの木工ものづくり拠点兼デジタルファブラボ。素材の探求、広葉樹の製材・乾燥・加工のレクチャー、実験的な木造建築「ヒダクマベース」の見学、そしてディスカッションと振り返り。"],
+      photos:["tue-0802.jpg", "best-ruby18t1425213.jpg", "best-ruby8t14252127.jpg", "fabcafe-dustinz308830.jpg", "fabcafe-dustinz308841.jpg", "fabcafe-dustinz308846.jpg", "fabcafe-kyokaimg5921.jpg", "fabcafe-dustinz308921.jpg", "best-dustinz308859.jpg", "best-rebeccimg4971.jpg"] },
+    forest:{ name:["Forest Walk & Bento Lunch","森歩き & お弁当"], type:["Landscape","風景"],
+      desc:["A walk in the forest above the Hida countryside — rice fields turning gold under wooded mountains, the landscape our timber comes from — and a shared lunch.","飛騨の里山の森を歩く。木々に覆われた山と黄金色の田んぼ、木材が生まれる風景のなかで、みんなでお昼を囲みました。"],
+      photos:["gp-hida3.jpg", "tue-0842.jpg","tue-0840.jpg","tue-0849.jpg", "forest-selinaimg0803.jpg", "forest-allenzc7a0d06bee.jpg", "forest-allenzbdc545a9b8.jpg", "forest-sumire0915134219.jpg"] },
+    yawaiya:{ name:["Yawai-ya Gallery","ヤワイヤ・ギャラリー"], type:["Gallery","ギャラリー"],
+      desc:["Carved wooden figures, an intricate scale model and a tatami room looking out to the trees — craft that is playful as well as precise.","木彫りの人形、精巧な模型、木々を望む畳の間。緻密でありながら遊び心のある手仕事。"],
+      photos:["tue-0825.jpg","tue-0841.jpg","tue-0822.jpg", "best-ruby8t14252159.jpg", "yawaiya-dustinz308989.jpg", "yawaiya-dustinz309047.jpg", "yawaiya-lingimg2490.jpg"] },
+    murahan:{ name:["Class at Murahan","村半での授業"], type:["Workshop","ワークショップ"],
+      desc:["Murahan, a traditional building complex in Takayama converted into a youth hub, became our classroom: mind-mapping and team-building, then the first search for opportunity areas as a team. Afterwards, portraits of every pair on the engawa.","高山の伝統的な建物群を若者の拠点に改装した「村半」が教室に。マインドマップとチームづくりを経て、チームとして最初のデザインの可能性を探りました。最後に縁側でペアごとのポートレートを撮影。"],
+      photos:["hida-5022.jpg", "group-7741.jpg","group-7663.jpg","group-7697.jpg","group-7703.jpg","group-7709.jpg","group-7725.jpg","group-7815.jpg","wed-path.jpg", "murahan-ruby6j9a7636.jpg"] },
+  },
+
+  /* ---------- FIELD TRIP: regions → days → schedule ---------- */
+  regions:[
+    { id:"tokyo", name:["Tokyo","東京"], kana:"TOKYO", dates:["Sep 10 – 12, 2026","2026年9月10日 – 12日"],
+      intro:["The project kick-off: three days of design, art and furniture in the city — from immersive art in Azabudai Hills to the showrooms of Tokyo Midtown.","プロジェクトのキックオフ。麻布台ヒルズの没入型アートから東京ミッドタウンのショールームまで、デザイン・アート・家具をめぐる都市での3日間。"],
+      days:[
+        { d:"09.10", w:["Thursday","木曜日"], title:["ArtCenter Design Tour","アートセンター デザインツアー"], cards:["teamlab"], items:[
+          ["8:10","Depart Sotetsu Fresa Inn Roppongi","相鉄フレッサイン六本木を出発"],
+          ["8:30–10:30","<b>teamLab Borderless</b><small>Immersive multimedia installation in Azabudai Hills</small>","<b>チームラボボーダレス</b><small>麻布台ヒルズの没入型マルチメディア展示</small>","teamlab"],
+          ["11:00–11:45","Azabudai Hills Gallery<small>Ryuichi Sakamoto + Shiro Takatani — sound & media installation</small>","麻布台ヒルズ ギャラリー<small>坂本龍一 + 高谷史郎 — 音とメディアのインスタレーション</small>"],
+          ["11:45–13:00","Lunch in Azabudai Hills<small>Green spaces, retail, art & cafés — designed by Thomas Heatherwick</small>","麻布台ヒルズでランチ<small>トーマス・ヘザウィックが手がけた緑・店舗・アート・カフェ</small>"],
+          ["14:00–15:00","Keiji Ashizawa Design — studio visit","芦沢啓治建築設計事務所 — スタジオ訪問"],
+          ["16:30~","Free time","自由時間"] ]},
+        { d:"09.11", w:["Friday","金曜日"], title:["Kick-off Workshop @ TUB","キックオフ・ワークショップ @ TUB"], cards:["kickoff","timestyle"], items:[
+          ["10:00","<b>Project kick-off at TUB</b><small>Tama's hub in Roppongi · share a wooden object</small>","<b>TUB でプロジェクトキックオフ</b><small>六本木の多摩美拠点 · 木のものを紹介</small>","kickoff"],
+          ["10:15–11:45","Student self-introductions (3 min each)","学生の自己紹介（各3分）"],
+          ["12:00–12:30","Faculty introduction lecture","教員紹介レクチャー"],
+          ["12:30–13:30","Group bento lunch · gift exchange","みんなでお弁当 · プレゼント交換"],
+          ["13:15–14:15","Research lecture<small>Faculty hand out sketchbooks · research trip & methods · potential outcomes</small>","リサーチ・レクチャー<small>スケッチブック配布 · リサーチトリップと手法 · 想定される成果</small>"],
+          ["14:10–15:00","<b>Tokyo Midtown showrooms</b><small>Tour HIDA and TIME & STYLE in small groups · try a research method</small>","<b>東京ミッドタウンのショールーム</b><small>HIDA と TIME & STYLE を少人数で見学 · リサーチ手法を試す</small>","timestyle"],
+          ["15:00–16:30","21_21 DESIGN SIGHT<small>Issey Miyake \"Paper Log\" exhibition in the Tadao Ando-designed gallery</small>","21_21 DESIGN SIGHT<small>安藤忠雄設計のギャラリーで三宅一生「Paper Log」展</small>","d2121"] ]},
+        { d:"09.12", w:["Saturday","土曜日"], title:["Mori Art Museum / free afternoon","森美術館 / 午後は自由行動"], cards:["mori"], items:[
+          ["9:30–11:00","<b>Mori Art Museum — Ron Mueck</b><small>Iconic, huge figurative sculpture</small>","<b>森美術館「ロン・ミュエク」展</b><small>巨大で象徴的な人物彫刻</small>","mori"],
+          ["11:00~","Free time — Nakameguro, Ginza (MUJI flagship), Shibuya · Harajuku · Omotesando, Akihabara","自由時間 — 中目黒、銀座（無印良品旗艦店）、渋谷・原宿・表参道、秋葉原"],
+          ["PM","Send big luggage to Hashimoto · pack light for Hida","大きな荷物を橋本へ発送 · 飛騨へは身軽に"] ]},
+      ]},
+    { id:"hida", name:["Hida","飛騨"], kana:"HIDA", dates:["Sep 13 – 18, 2026","2026年9月13日 – 18日"],
+      intro:["Five nights in Takayama, in the mountains of Gifu — a region with a long tradition of woodworking. Furniture makers, a wood school, a lighting factory, the forest, and hands-on workshops in green-wood carving and kumiko.","岐阜の山あい、木工の伝統が息づく高山での5泊。家具メーカー、木工学校、照明工場、森、そしてグリーンウッドカービングと組子のワークショップ。"],
+      days:[
+        { d:"09.13", w:["Sunday","日曜日"], title:["Arrive + gallery","到着 + ギャラリー"], cards:["yuhokan","takayama"], items:[
+          ["8:00","Check out · metro from Roppongi to Shinagawa","チェックアウト · 六本木から品川へ"],
+          ["9:55","Nozomi Shinkansen Shinagawa → Nagoya · ekiben lunch on the train","のぞみ 品川 → 名古屋 · 車内で駅弁"],
+          ["11:43","JR from Nagoya → Takayama (arr. 14:14)","JR 名古屋 → 高山（14:14着）"],
+          ["~15:00","Hotel check-in: Cup of Tea Ensemble<small>Creative direction by Tama alum Kazuhiko Hayakawa · wood by HIDA</small>","ホテル「Cup of Tea Ensemble」にチェックイン<small>多摩美 OB 早川和彦氏のクリエイティブディレクション · HIDA の木</small>"],
+          ["~16:00–17:00","<b>HIDA Yuhokan Gallery</b><small>Furniture & craft by Yoshifumi Nakamura & Makoto Koizumi</small>","<b>HIDA 遊朴館</b><small>中村好文・小泉誠による家具と工芸</small>","yuhokan"],
+          ["~17:00–19:00","Murahan — tour, mind-maps, research trip overview","村半 — 見学、マインドマップ、リサーチトリップの概要","takayama"] ]},
+        { d:"09.14", w:["Monday","月曜日"], title:["Furniture factory · tour bus day","家具工場 · バスツアー"], cards:["gakusha","hidafactory"], items:[
+          ["10:00","HIDA tour bus pick-up at the hotel","ホテルで HIDA のツアーバスに乗車"],
+          ["10:15–11:30","<b>HIDA Gakusha wood school</b><small>Technical training centre for wood craft · repair & sewing factory</small>","<b>HIDA 学舎</b><small>木工技術の研修施設 · 修理・縫製工場</small>","gakusha"],
+          ["11:30","Bento lunch in the HIDA conference room","HIDA の会議室でお弁当"],
+          ["12:30–14:00","<b>HIDA wood furniture factory</b><small>Founded 1920 — one of Japan's oldest furniture manufacturers</small>","<b>HIDA 家具工場</b><small>1920年創業、日本有数の歴史をもつ家具メーカー</small>","hidafactory"],
+          ["14:15–17:00","<b>HIDA furniture showroom</b><small>Sori Yanagi, Kenya Hara, Enzo Mari… · interior by Kengo Kuma</small>","<b>HIDA ショールーム</b><small>柳宗理、原研哉、エンツォ・マーリ… · 空間設計 隈研吾</small>","hidafactory"] ]},
+        { d:"09.15", w:["Tuesday","火曜日"], title:["Timber & lighting","木材と照明"], cards:["moare","fabcafe","forest","yawaiya"], items:[
+          ["9:00–10:00","<b>MOARE wood lighting factory tour</b><small>The warmth of wood and the beauty of light</small>","<b>MOARE 木の照明工場見学</b><small>木の温もりと光の美しさ</small>","moare"],
+          ["10:30–11:30","<b>FabCafe Hida</b><small>HidaKuma's wood maker space & digital fablab · Hida-Furukawa old town</small>","<b>FabCafe Hida</b><small>ヒダクマの木工拠点・デジタルファブラボ · 飛騨古川の町並み</small>","fabcafe"],
+          ["12:00–13:40","<b>Forest walk & bento lunch</b>","<b>森歩き & お弁当</b>","forest"],
+          ["13:50–14:50","FabCafe — hardwood saw-milling, drying & processing","FabCafe — 広葉樹の製材・乾燥・加工について学ぶ","fabcafe"],
+          ["14:50–16:00","HidaKuma Base experimental wood building · discussion & reflection","実験的木造建築「ヒダクマベース」· ディスカッションと振り返り","fabcafe"],
+          ["16:30–17:00","<b>Yawai-ya Gallery</b>","<b>ヤワイヤ・ギャラリー</b>","yawaiya"] ]},
+        { d:"09.16", w:["Wednesday","水曜日"], title:["Free morning + class at Murahan","午前自由 + 村半で授業"], cards:["sanmachi","murahan"], items:[
+          ["AM","<b>Free half day</b> — Sanmachi historic district, Higashiyama temple walk, Hida Folk Village, Takayama Jinya, Kashiwa & Hida Collection showrooms","<b>午前は自由</b> — さんまち、東山寺町、飛騨の里、高山陣屋、柏木工・飛騨コレクションのショールーム","sanmachi"],
+          ["13:00–13:45","Traditional Meiji-era wooden house — Yoshijima or Kusakabe House","明治期の伝統的な木造住宅 — 吉島家住宅 / 日下部民藝館","sanmachi"],
+          ["14:00–18:00","<b>Class at Murahan</b><small>Mind-mapping & team-building · first opportunity areas as a team</small>","<b>村半で授業</b><small>マインドマップとチームづくり · チームでデザインの可能性を探る</small>","murahan"] ]},
+        { d:"09.17", w:["Thursday","木曜日"], title:["Hands-on workshops","ハンズオン・ワークショップ"], cards:[], items:[
+          ["9:00–11:30","Team discovery morning — self-directed research at Murahan","チームでの探索 — 村半で自主リサーチ"],
+          ["12:30","HIDA tour bus to the HIDA factory","HIDA のツアーバスで工場へ"],
+          ["13:00–14:30","<b>Workshop A — Green wood carving</b><small>Carve a single-flower vase from fresh, undried wood</small>","<b>ワークショップA — グリーンウッドカービング</b><small>伐ったばかりの生木で一輪挿しを彫る</small>","@greenwood"],
+          ["14:30–16:00","<b>Workshop B — Kumiko latticework</b><small>Assemble carved pieces into an intricate pattern with no glue</small>","<b>ワークショップB — 組子細工</b><small>接着剤を使わずに部材を組み、繊細な文様をつくる</small>","@kumiko"],
+          ["Evening","Free","自由時間"] ]},
+      ]},
+    { id:"kansai", name:["Kansai","関西"], kana:"KANSAI", dates:["Nov 3 – 7, 2026","2026年11月3日 – 7日"],
+      intro:["The post-midterm trip (ArtCenter Nov 3–7, Tama Nov 4–6): Osaka, Kobe and Kyoto — bamboo, temple carpentry and the tools of the Japanese carpenter.","中間発表後の旅（アートセンター 11/3–7、多摩美 11/4–6）。大阪・神戸・京都で、竹、宮大工、そして日本の大工道具に出会う。"],
+      days:[
+        { d:"11.03", w:["Tuesday","火曜日"], title:["To Osaka","大阪へ"], cards:[], items:[
+          ["11:29","Shinkansen Shin-Yokohama → Shin-Osaka (arr. 13:36) · Hotel AndRooms","新幹線 新横浜 → 新大阪（13:36着）· ホテル AndRooms"],
+          ["15:00–16:00","Shitennōji Temple 四天王寺<small>Japan's oldest state-founded temple, built in the 6th century by Kongō Gumi carpenters</small>","四天王寺<small>6世紀に金剛組の大工によって建てられた、日本最古の官寺</small>","shitennoji"] ]},
+        { d:"11.04", w:["Wednesday","水曜日"], title:["Bamboo & Kongō Gumi","竹と金剛組"], cards:[], items:[
+          ["9:00–11:45","<b>Bamboo studio visit + workshop — Tanabe Chikuunsai IV</b><small>4th-generation bamboo master · learn bamboo weaving basics</small>","<b>四代 田辺竹雲斎 — 竹のスタジオ訪問とワークショップ</b><small>竹編みの基礎を体験</small>","bamboo"],
+          ["13:30–16:00","<b>Kongō Gumi 金剛組 — miyadaiku temple carpentry</b><small>Exclusive private tour of the oldest company in the world</small>","<b>金剛組 — 宮大工の技</b><small>世界最古の企業を特別に見学</small>","kongogumi"] ]},
+        { d:"11.05", w:["Thursday","木曜日"], title:["Carpentry museum → Kyoto","大工道具館 → 京都"], cards:[], items:[
+          ["8:53","Shinkansen Shin-Osaka → Shin-Kobe","新幹線 新大阪 → 新神戸"],
+          ["9:30–14:15","<b>Takenaka Carpentry Tools Museum, Kobe</b><small>Chief curator lecture · George Nakashima & carpentry exhibits · Yariganna (ancient spear-plane) workshop · ArtCenter + Tama together</small>","<b>竹中大工道具館（神戸）</b><small>主任学芸員のレクチャー · ジョージ・ナカシマと大工道具の展示 · 槍鉋ワークショップ · アートセンターと多摩美合同</small>","@yariganna"],
+          ["15:16","Shinkansen to Kyoto · Hotel TuneStay","新幹線で京都へ · ホテル TuneStay"] ]},
+        { d:"11.06", w:["Friday","金曜日"], title:["Kyoto — washi, design & Zen","京都 — 和紙・デザイン・禅"], cards:["horiki","kyoto"], items:[
+          ["10:30","Depart Hotel TuneStay · metro/walk to Karasuma Oike","ホテル TuneStay を出発 · 烏丸御池駅へ"],
+          ["11:00","<b>Eriko Horiki Showroom</b><small>Washi paper as illuminated surfaces — paper artist Eriko Horiki</small>","<b>堀木エリ子 ショールーム</b><small>光をまとう和紙の空間 — 和紙作家 堀木エリ子</small>","horiki"],
+          ["11:00–14:00","Central Kyoto — D&Department in a temple, Karimoku Commons Kyoto, Ace Hotel by Commune Design, Issey Miyake by Naoto Fukasawa, Kyukyodo paper stationery by Hiroshi Naito","京都中心部 — 寺院内の D&DEPARTMENT、カリモク コモンズ京都、Commune Design のエースホテル、深澤直人の ISSEY MIYAKE、内藤廣の鳩居堂","kyoto"],
+          ["14:30","\"Zen & Ghibli\" immersive exhibition — Kyoto City KYOCERA Museum of Art","「禅とジブリ」没入型展示 — 京都市京セラ美術館","kyoto"] ]},
+      ]},
+    { id:"culture", name:["Tokyo Culture Trips","東京カルチャートリップ"], kana:"H&S CULTURE CLASS", dates:["Sep 22 – Oct 30, 2026","2026年9月22日 – 10月30日"],
+      intro:["ArtCenter's H&S Culture Class field trips during the term in Tokyo: architecture, wood shops and design festivals across the city.","学期中のアートセンター H&S カルチャークラスのフィールドトリップ。建築、木材店、デザインイベントをめぐる東京の旅。"],
+      days:[
+        { d:"09.22", w:["Tuesday","火曜日"], title:["Aoyama & Omotesando","青山 & 表参道"], cards:["aoyama"], items:[
+          ["11:00–12:00","Nezu Museum<small>Architecture by Kengo Kuma · maki-e lacquerware · Japanese garden</small>","根津美術館<small>隈研吾設計 · 蒔絵 · 日本庭園</small>","aoyama"],
+          ["13:30–14:15","Karimoku Research — the wood furniture company's experimental exhibition space","カリモク リサーチ — 家具メーカーの実験的な展示空間"],
+          ["14:20–15:00","Karimoku Commons — wood furniture & lighting showroom","カリモク コモンズ — 木の家具と照明のショールーム"],
+          ["15:00~","Aoyama & Omotesando architecture walk — Kengo Kuma, Toyo Ito, SANAA, Tadao Ando, Herzog & de Meuron, MVRDV…","青山・表参道の建築散歩 — 隈研吾、伊東豊雄、SANAA、安藤忠雄、ヘルツォーク&ド・ムーロン、MVRDV…","aoyama"] ]},
+        { d:"09.30", w:["Wednesday","水曜日"], title:["Shigeru Ban / Shimokita","坂茂 / 下北沢"], cards:["shimokita"], items:[
+          ["15:00~16:00","Shigeru Ban architecture walking tour — early projects & meeting the architectural team","坂茂建築ツアー — 初期作品の見学と設計チームとの交流"],
+          ["~16:30","Shimokitazawa — Bonus Track cafés, galleries & shops","下北沢 — BONUS TRACK のカフェ、ギャラリー、ショップ"],
+          ["~17:30","Moon Art Night Shimokita — inflatable art installations at sunset","下北沢 ムーンアートナイト — 夕暮れのインフレータブルアート","shimokita"] ]},
+        { d:"10.07", w:["Wednesday","水曜日"], title:["Tennozu Isle + Shinkiba \"wood town\"","天王洲 + 新木場「木の街」"], cards:["shinkiba"], items:[
+          ["13:00–13:30","PIGMENT — Nihonga art supply shop designed by Kengo Kuma","PIGMENT — 隈研吾設計の日本画画材店"],
+          ["14:00–14:30","CASICA — antique wood homegoods & café in a renovated warehouse","CASICA — 倉庫を改装したアンティーク雑貨とカフェ"],
+          ["14:30–15:15","MokuMoku wood shop · Kirakuan & neighbourhood wood suppliers","もくもく · 木楽庵など近隣の木材店","shinkiba"],
+          ["15:30–16:00","Wood & Plywood Museum","木材・合板博物館"] ]},
+        { d:"10.18", w:["Sunday","日曜日"], title:["SAGAMI woodworking","SAGAMI 木工"], cards:["sagami"], items:[
+          ["Day","<b>SAGAMI woodworking</b> — workshop visit","<b>SAGAMI 木工</b> — 工房訪問","sagami"] ]},
+        { d:"10.30", w:["Friday","金曜日"], title:["DesignArt Tokyo","DesignArt Tokyo"], cards:[], items:[
+          ["12:00","Hibiya OKUROJI — DesignArt exhibits under the train archways","日比谷 OKUROJI — 高架下の DesignArt 展示"],
+          ["14:00–14:20","\"Forest: Perspectives\" by We+ at Oji Holdings","We+「Forest: Perspectives」— 王子ホールディングス"],
+          ["14:30","AUTOBAHN / KK LINE — main venue on a converted elevated highway, incl. work by Haruna Tako sensei","AUTOBAHN / KK LINE — 高速道路跡のメイン会場（蛸島春奈先生の展示も）"] ]},
+        { d:"TBC", w:["Date TBC","日程未定"], title:["Koma Workshop","Koma ワークショップ"], cards:["koma"], items:[
+          ["Day","<b>Koma workshop</b> — a day at the Koma wood workshop outside the city","<b>Koma 工房</b> — 郊外の Koma 木工房での一日","koma"] ]},
+      ]},
+  ],
+
+  /* ---------- SPECIAL CLASS: workshops & lectures ---------- */
+  classes:[
+    { date:["Sep 11","9/11"], title:["Kick-off & Field Research Methods","キックオフ & フィールドリサーチ手法"], host:["Faculty · TUB Roppongi","教員 · TUB 六本木"], place:["Tokyo","東京"], desc:["Self-introductions, a research lecture and sketchbooks for every student — four field research methods: draw the craft process, collect artifacts, make a sensory collage, and trace the journey of a tree.","自己紹介とリサーチ講義、全員にスケッチブックを配布。4つのフィールドリサーチ手法 — 制作工程を描く、アーティファクトを集める、感覚のコラージュ、木の旅をたどる。"], photos:["gp-kickoff-workshop.jpg", "hida-5261.jpg","kickoff-0484.jpg"], dest:"kickoff" },
+    { date:["Sep 16","9/16"], title:["Murahan Workshop — Mind-mapping & Team-building","村半ワークショップ — マインドマップ & チームづくり"], host:["Faculty · Murahan, Takayama","教員 · 村半（高山）"], place:["Hida","飛騨"], desc:["Clustering research observations into themes, writing \"How might we…?\" questions and forming the ten ArtCenter × Tama teams.","リサーチで得た気づきをテーマごとにまとめ、「How might we…?」の問いを立て、アートセンター × 多摩美の10チームを結成。"], photos:["group-7741.jpg","group-7663.jpg","group-7697.jpg", "murahan-ruby6j9a7636.jpg"], dest:"murahan" },
+    { id:"greenwood", date:["Sep 17","9/17"], title:["HIDA Workshop A — Green Wood Carving","HIDA ワークショップA — グリーンウッドカービング"], host:["HIDA factory, Takayama","HIDA 工場（高山）"], place:["Hida","飛騨"], desc:["Carving a vase for a single flower out of fresh, undried wood — learning to follow the grain.","伐ったばかりの乾燥していない木で一輪挿しを彫る。木目に沿うことを学ぶ。"], photos:["greenwood-dustinz309255.jpg", "greenwood-dustinz309213.jpg", "greenwood-dustinz309224.jpg", "greenwood-dustinz309290.jpg", "greenwood-x6j9a7824.jpg", "greenwood-x6j9a7825.jpg", "greenwood-x6j9a7826.jpg", "greenwood-x6j9a7891.jpg", "greenwood-x6j9a7895.jpg", "greenwood-x6j9a7896.jpg", "greenwood-x6j9a7897.jpg", "greenwood-x6j9a7899.jpg", "greenwood-x6j9a7904.jpg", "greenwood-x6j9a7906.jpg"] },
+    { id:"kumiko", date:["Sep 17","9/17"], title:["HIDA Workshop B — Kumiko Latticework","HIDA ワークショップB — 組子細工"], host:["HIDA factory, Takayama","HIDA 工場（高山）"], place:["Hida","飛騨"], desc:["Assembling carved wooden pieces into an intricate pattern with no glue. Groups A and B switched so everyone did both workshops.","彫られた木の部材を接着剤なしで組み合わせ、繊細な文様をつくる。A・B グループが入れ替わり、全員が両方を体験。"], photos:["kumiko-dustinz309165.jpg", "kumiko-ruby6j9a7847.jpg", "kumiko-ruby6j9a7862.jpg", "kumiko-ruby6j9a7869.jpg", "kumiko-ruby6j9a7870.jpg", "kumiko-ruby6j9a7874.jpg", "kumiko-x6j9a7838.jpg", "kumiko-x6j9a7841.jpg", "kumiko-x6j9a7844.jpg", "kumiko-x6j9a7845.jpg", "kumiko-x6j9a7848.jpg", "kumiko-x6j9a7851.jpg", "kumiko-x6j9a7855.jpg", "kumiko-x6j9a7859.jpg", "kumiko-x6j9a7861.jpg", "kumiko-x6j9a7867.jpg", "kumiko-x6j9a7871.jpg", "kumiko-x6j9a7877.jpg", "kumiko-x6j9a7880.jpg", "kumiko-x6j9a7883.jpg", "kumiko-x6j9a7884.jpg", "kumiko-x6j9a7888.jpg"] },
+    { date:["Oct 23","10/23"], title:["Metal Workshop","金属ワークショップ"], host:["Taizo-san · Tama alum, master metalsmith","泰三さん · 多摩美 OB の金属工芸家"], place:["Tama Art University","多摩美術大学"], desc:["A hands-on metal workshop with a master metalsmith, the day after the midterm.","中間発表の翌日、金属工芸家による実践的なワークショップ。"], photos:["gp-metal.jpg","metal-v1.mp4"] },
+    { date:["Oct 28","10/28"], title:["Paper-making Workshop","紙すきワークショップ"], host:["Ko Kashiwagi-sensei · Head of Textile Design","柏木江 先生 · テキスタイルデザイン"], place:["Tama Art University","多摩美術大学"], desc:["Making paper by hand (1:10–4:20pm) — all Tama students welcome.","手で紙をすく（13:10–16:20）。多摩美の学生なら誰でも参加可能。"], photos:["paper-01.jpg","paper-07.jpg","paper-v1.mp4","paper-04.jpg","paper-v3.mp4","paper-02.jpg","paper-05.jpg","paper-06.jpg","paper-v2.mp4","paper-03.jpg"] },
+    { id:"yariganna", date:["Nov 5","11/5"], title:["Yariganna Workshop — Takenaka Carpentry Tools Museum","槍鉋ワークショップ — 竹中大工道具館"], host:["Takenaka Carpentry Tools Museum, Kobe","竹中大工道具館（神戸）"], place:["Kobe","神戸"], desc:["After a lecture by the chief curator, ArtCenter and Tama students tried the yariganna, an ancient spear-shaped plane, and toured the George Nakashima & carpentry exhibits.","主任学芸員のレクチャーの後、古代の槍鉋を体験し、ジョージ・ナカシマと大工道具の展示を見学。"], photos:["gp-carpentry-museum-1.jpg", "gp-kobe.jpg","kobe-z1544.jpg","kobe-z1549.jpg","kobe-z1554.jpg","kobe-z1558.jpg","kobe-z1565.jpg","kobe-z1577.jpg","kobe-z1663.jpg","kobe-z1670.jpg","kobe-z1675.jpg","kobe-z1677.jpg","kobe-z1681.jpg","kobe-z1683.jpg","kobe-z1686.jpg","kobe-z1693.jpg","kobe-z1696.jpg","kobe-z1697.jpg","kobe-z1702.jpg","kobe-z1709.jpg"] },
+    { date:["Nov 15","11/15"], title:["Wood Workshop — Oke Buckets & Hand-planing","木工ワークショップ — 桶と鉋がけ"], host:["Nakagawa Mokkougei Hira Kobo · Shin-Yoko Base","中川木工芸 比良工房 · 新横ベース"], place:["Shin-Yoko Base","新横ベース"], desc:["A full day (9:45am–5pm) making wooden oke buckets and learning to hand-plane, with a Sansuisha lecture.","終日（9:45–17:00）、木の桶づくりと鉋がけを学ぶ。山水社のレクチャーも。"], photos:["oke-v7690.mp4", "oke-rubyimg7619.jpg", "oke-rubyimg7627.jpg", "oke-rubyimg7659.jpg", "oke-rubyimg7662.jpg", "oke-rubyimg7682.jpg", "oke-v7626.mp4", "oke-v7648.mp4", "oke-v7681.mp4", "oke-x224c6265.jpg", "oke-x6c7c7a35.jpg", "oke-xbefa3a58.jpg", "oke-x1245005c.jpg", "oke-x81212207.jpg", "oke-xd5fcebf3.jpg", "oke-xd58b13df.jpg", "oke-ximg0399.jpg", "oke-ximg0400.jpg", "oke-ximg0404.jpg", "oke-ximg9186.jpg", "oke-ximg9187.jpg", "oke-ximg9188.jpg", "oke-ximg9190.jpg", "oke-ximg9191.jpg", "oke-ximg9192.jpg", "oke-ximg9193.jpg", "oke-ximg9205.jpg", "oke-ximg9208.jpg", "oke-ximg9211.jpg", "oke-ximg9225.jpg", "oke-ximg9226.jpg", "oke-ximg9227.jpg", "oke-ximg9231.jpg", "oke-ximg9232.jpg", "oke-ximg9233.jpg", "oke-ximg9234.jpg", "oke-ximg9245.jpg", "oke-ximg9246.jpg", "oke-ximg9247.jpg", "oke-ximg9248.jpg", "oke-ximg9249.jpg", "oke-ximg9259.jpg", "oke-ximg9260.jpg", "oke-ximg9272.jpg", "oke-ximg9273.jpg", "oke-ximg9274.jpg", "oke-ximg9278.jpg", "oke-ximg9279.jpg", "oke-ximg9281.jpg", "oke-ximg9326.jpg", "oke-ximg9335.jpg", "oke-ximg9353.jpg", "oke-ximg9371.jpg", "oke-ximg9373.jpg", "oke-ximg9394.jpg", "oke-ximg9396.jpg", "oke-ximg9399.jpg", "oke-ximg9405.jpg", "oke-ximg9413.jpg", "oke-ximg9452.jpg", "oke-ximg9457.jpg", "oke-ximg9476.jpg", "oke-ximg9480.jpg", "oke-ximg9487.jpg", "oke-ximg9495.jpg", "oke-ximg9509.jpg", "oke-v9206.mp4", "oke-v9207.mp4", "oke-v9212.mp4", "oke-v9369.mp4", "oke-v9374.mp4", "oke-v9404.mp4", "gp-oke2.jpg"] },
+  ],
+
+  /* ---------- STUDENTS & FACULTY ---------- */
+  faculty:{
+    names:[ ["Penny Herscovitch","ArtCenter · Lead Faculty","ペニー・ハースコビッチ","アートセンター · 担当教員"], ["Daniel Gottlieb","ArtCenter · Lead Faculty","ダニエル・ゴットリーブ","アートセンター · 担当教員"], ["Stella Hernandez","ArtCenter · Department Chair","ステラ・ヘルナンデス","アートセンター · 学科長"], ["Tatsuya Wada","Tama Art University · Lead Faculty & Department Chair","和田達也","多摩美術大学 · 担当教員・学科長"], ["Tsubasa Sato","Tama Art University · Assistant","Tsubasa Sato","多摩美術大学 · アシスタント"], ["Natsumi Ueyanagi","Tama Art University · Assistant","Natsumi Ueyanagi","多摩美術大学 · アシスタント"] ],
+    photos:["group-7746.jpg","group-7805.jpg","group-7779.jpg","group-7774.jpg","group-7730.jpg"],
+  },
+  // 10 teams in portrait order (Murahan, Wed Sep 16). Each team's photos are its portrait session.
+  teams:[
+    {name:"MJ", members:[["Manami Inai","Tama Art University · Product · 3rd yr","多摩美術大学 · プロダクト · 3年"],["Jane Grigoryan","ArtCenter · Spatial · 5th term","アートセンター · 空間 · 5期"]], photos:["group-7649.jpg","group-7654.jpg","group-7657.jpg"]},
+    {name:"LINK", members:[["Ling Zou","ArtCenter · Product · 5th term","アートセンター · プロダクト · 5期"],["Kyoka Matsumura","Tama Art University · Product · 2nd yr","多摩美術大学 · プロダクト · 2年"]], photos:["group-7663.jpg","group-7668.jpg"]},
+    {name:"天才の TEAM", members:[["Gloria Gao","ArtCenter · Interaction · 3rd term","アートセンター · インタラクション · 3期"],["Connie (Seihi) Kawahashi","Tama Art University · Product · 2nd yr","多摩美術大学 · プロダクト · 2年"]], photos:["group-7671.jpg","group-7674.jpg","group-7677.jpg"]},
+    {name:"50 Songs", members:[["Mizuki Igarashi","Tama Art University · Product · 2nd yr","多摩美術大学 · プロダクト · 2年"],["Song Chen","ArtCenter · Product · 7.5th term","アートセンター · プロダクト · 7.5期"]], photos:["group-7682.jpg","group-7680.jpg","group-7684.jpg"]},
+    {name:"LucySumi", members:[["Lucy Liu","ArtCenter · Product · 5th term","アートセンター · プロダクト · 5期"],["Sumire Kato","Tama Art University · Product · 2nd yr","多摩美術大学 · プロダクト · 2年"]], photos:["group-7690.jpg","group-7692.jpg","group-7693.jpg","group-7695.jpg"]},
+    {name:"ELLEO", members:[["Selina Zhao","ArtCenter · Interaction · 4th term","アートセンター · インタラクション · 4期"],["Leo Zang","Tama Art University · Product · 2nd yr","多摩美術大学 · プロダクト · 2年"]], photos:["group-7697.jpg","group-7698.jpg","group-7700.jpg"]},
+    {name:"FEYE BECCA", members:[["Fay (Yifei) Liu","Tama Art University · Product · 2nd yr","多摩美術大学 · プロダクト · 2年"],["Rebecca Chin","ArtCenter · Spatial · 6.5th term","アートセンター · 空間 · 6.5期"]], photos:["group-7703.jpg","group-7704.jpg","group-7706.jpg"]},
+    {name:"Moving Forward", members:[["Dustin Peng","ArtCenter · Product · 5th term","アートセンター · プロダクト · 5期"],["Yuuka Nakamura","Tama Art University · Product · 2nd yr","多摩美術大学 · プロダクト · 2年"]], photos:["group-7709.jpg","group-7716.jpg"]},
+    {name:"Mapo Tofu", members:[["Inori Asai","Tama Art University · Product · 2nd yr","多摩美術大学 · プロダクト · 2年"],["Allen Zhu","ArtCenter · Product · 7th term","アートセンター · プロダクト · 7期"]], photos:["group-7725.jpg","group-7717.jpg","group-7718.jpg","group-7720.jpg","group-7722.jpg"]},
+    {name:"Green Team", members:[["Hinoka Imai","Tama Art University · Product · 3rd yr","多摩美術大学 · プロダクト · 3年"],["Ruby Li","ArtCenter · Media Design (Grad) · 3rd term","アートセンター · メディアデザイン（大学院）· 3期"]], photos:["group-7820.jpg","group-7815.jpg","group-7821.jpg"]},
+  ],
+};
+
+const I18N={
+  nav_booth:["Photo Booth","Photo Booth"],
+ en:{brandSub:"Pacific Rim · Japan Stage 2026",nav_home:"Overview",nav_trip:"Field Trip",nav_class:"Special Class",nav_people:"Students & Faculty",nav_films:"Films",
+  heroEyebrow:"Tama Art University × ArtCenter College of Design",heroL1:"Nature",heroL2:"of <em>Wood</em>",
+  heroLede:"A term in Japan, Sep 9 – Dec 6, 2026: a field research trip from Tokyo into the mountains of Hida, a post-midterm journey through Kansai, and a season of workshops with makers — learning wood as something alive.",
+  metaWhen:"Term",metaWhenV:"Sep 9 – Dec 6, 2026",metaWhere:"Where",metaWhereV:"Tokyo · Hida · Kansai",metaTeams:"Teams",
+  ovLead:"We travelled to learn wood not as a material on a spec sheet, but as something alive — with seasons, grain, memory, and the hands that care for it.",
+  ovP1:"Twenty students — ten from ArtCenter and ten from Tama Art University — worked in ten mixed teams. The September research trip took us from Tokyo's showrooms and museums to the furniture makers, forests and workshops of Hida.",
+  ovP2:"After the midterm we visited bamboo masters, temple carpenters and the Takenaka Carpentry Tools Museum in Kansai. Choose a chapter below.",
+  statDays:"Days in the field",statDest:"Places visited",statClass:"Special classes",statPhotos:"Photographs",
+  ch_trip:"Every day of the research trips, hour by hour — with photographs.",ch_class:"Workshops and lectures with makers, from green wood to bamboo.",ch_people:"Ten teams, their faculty, and every portrait from Murahan.",ch_films:"The field trip, as told by the students.",
+  tripTitle:"Field Trip",tripLead:"Day-by-day schedules from the Miro boards. Lines marked with a camera open a photo viewer.",
+  classTitle:"Special Class",classLead:"Workshops and lectures through the term — open a row for details.",
+  peopleTitle:"Students & Faculty",peopleLead:"Ten ArtCenter × Tama teams, the faculty who guided them, and every portrait from the engawa at Murahan.",
+  filmsTitle:"Films",filmsLead:"The field trip on film.",
+  faculty:"Faculty",teams:"Teams",portraits:"Portraits at Murahan",pair:"Pair",photos:"photos",
+  fBy:"Field trip film by Ruby",fName:"Nature of Wood — Field Research Trip",fWatch:"Watch on YouTube",
+  next:"Next",prev:"Prev",nextChapter:"Next chapter",date:"Date",region:"Region",type:"Type",host:"Host",where:"Where",
+  noPhotos:"Photographs coming soon",keys:"← → to flip · Esc to close",openPhotos:"View photos",
+  footCredit:"Pacific Rim Project — Tama Art University × ArtCenter College of Design",toTop:"Back to top"},
+ ja:{brandSub:"パシフィック・リム · 日本ステージ 2026",nav_home:"概要",nav_trip:"旅程",nav_class:"特別授業",nav_people:"学生と教員",nav_films:"記録映像",
+  heroEyebrow:"多摩美術大学 × アートセンター・カレッジ・オブ・デザイン",heroL1:"木の",heroL2:"<em>本質</em>",
+  heroLede:"2026年9月9日〜12月6日、日本での一学期。東京から飛騨の山あいへのフィールドリサーチ、中間発表後の関西の旅、そして職人たちとのワークショップ。「生きたもの」として木を学ぶ。",
+  metaWhen:"学期",metaWhenV:"2026年9月9日 – 12月6日",metaWhere:"場所",metaWhereV:"東京・飛騨・関西",metaTeams:"チーム",
+  ovLead:"仕様書の上の素材としてではなく、季節や木目、記憶、そして手入れをする人の手とともにある「生きたもの」として木を学ぶための旅。",
+  ovP1:"アートセンターと多摩美術大学の学生20名が、10の混成チームで取り組みました。9月のリサーチトリップでは、東京のショールームや美術館から、飛騨の家具メーカー、森、工房へ。",
+  ovP2:"中間発表の後は、関西で竹工芸家、宮大工、竹中大工道具館を訪ねました。下の章を選んでください。",
+  statDays:"フィールドでの日数",statDest:"訪問先",statClass:"特別授業",statPhotos:"写真",
+  ch_trip:"リサーチトリップの一日一日を、時間ごとに。写真とともに。",ch_class:"生木から竹まで、職人たちとのワークショップと講義。",ch_people:"10のチーム、指導した教員、そして村半でのすべてのポートレート。",ch_films:"学生たちが記録したフィールドトリップ。",
+  tripTitle:"旅程",tripLead:"Miro ボードの日程をもとにした毎日のスケジュール。カメラの印がある行をひらくと写真が見られます。",
+  classTitle:"特別授業",classLead:"学期を通して行われたワークショップと講義。行をひらくと詳細が見られます。",
+  peopleTitle:"学生と教員",peopleLead:"アートセンター × 多摩美の10チームと教員、そして村半の縁側で撮影したすべてのポートレート。",
+  filmsTitle:"記録映像",filmsLead:"映像で見るフィールドトリップ。",
+  faculty:"教員",teams:"チーム",portraits:"村半でのポートレート",pair:"ペア",photos:"枚",
+  fBy:"フィールドトリップ映像:Ruby",fName:"Nature of Wood — フィールドリサーチトリップ",fWatch:"YouTubeで見る",
+  next:"次へ",prev:"前へ",nextChapter:"次の章",date:"日付",region:"地域",type:"種別",host:"講師・場所",where:"場所",
+  noPhotos:"写真は準備中です",keys:"← → で写真をめくる · Esc で閉じる",openPhotos:"写真を見る",
+  footCredit:"パシフィック・リム・プロジェクト — 多摩美術大学 × アートセンター・カレッジ・オブ・デザイン",toTop:"トップへ戻る"}
+};
+
+/* ===================================================================== ENGINE */
+let LANG="en";try{const s=localStorage.getItem("now-lang");if(s==="ja"||s==="en")LANG=s;else if((navigator.language||"").startsWith("ja"))LANG="ja";}catch(e){}
+const t=k=>I18N[LANG][k]??k;
+const L=o=>Array.isArray(o)?(LANG==="ja"&&o[1]!=null?o[1]:o[0]):(o&&typeof o==="object"?(o[LANG]??o.en):(o??""));
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const pad=n=>String(n).padStart(2,"0");
+const ISV=f=>/\.mp4$/.test(f),FULL=f=>ISV(f)?"img/video/"+f:"img/full/"+f,SMALL=f=>"img/thumb/"+f.replace(/\.mp4$/,".jpg"),THUMB=f=>ISV(f)?SMALL(f):"img/full/"+f;
+const MEDIA=(f,attrs,lazy)=>ISV(f)?`<video ${lazy?"data-src":"src"}="${FULL(f)}" poster="${THUMB(f)}" muted loop playsinline preload="none" ${attrs||""}></video>`:`<img ${lazy?"data-src":"src"}="${FULL(f)}" alt="" ${lazy?"":'loading="lazy"'} decoding="async" ${attrs||""}>`;
+const wake=el=>{if(el&&el.dataset.src){el.src=el.dataset.src;el.removeAttribute("data-src");}};
+const strip=s=>String(s).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+const allDestPhotos=Object.values(C.dest).flatMap(d=>d.photos);
+const PHOTO_COUNT=new Set([...allDestPhotos,...C.faculty.photos,...C.classes.flatMap(c=>c.photos),...C.teams.flatMap(p=>p.photos)]).size;
+
+const ROUTES=[
+  {id:"home",hash:"#/",nav:"nav_home",kanji:"概要"},
+  {id:"field-trip",hash:"#/field-trip",nav:"nav_trip",kanji:"旅程",img:"sunday-0677.jpg"},
+  {id:"special-class",hash:"#/special-class",nav:"nav_class",kanji:"特別授業",img:"kickoff-0484.jpg"},
+  {id:"people",hash:"#/people",nav:"nav_people",kanji:"学生と教員",img:"group-7748.jpg"},
+  {id:"films",hash:"#/films",nav:"nav_films",kanji:"記録映像",img:"teamlab-0444.jpg"},
+];
+const ROUTE_BOOTH={id:"booth",hash:"#/booth",nav:"nav_booth",kanji:"集合写真"};
+const ALLR=[...ROUTES,ROUTE_BOOTH];
+
+/* grain placeholder */
+const TONES=[["#d9c3a0","#8a6a4a"],["#e3d2b4","#9b7a55"],["#cdb08a","#6f5238"],["#e8dcc6","#a5845f"]];
+function grain(seed,w=800,h=600){const[bg,fg]=TONES[seed%TONES.length];const fx=(0.0025+((seed*37)%10)/4000).toFixed(4),fy=(0.06+((seed*13)%10)/120).toFixed(3);
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><filter id="wg${seed}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${fx} ${fy}" numOctaves="4" seed="${seed+3}"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.35"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs><rect width="100%" height="100%" fill="${bg}"/><rect x="-50%" y="-50%" width="200%" height="200%" fill="${fg}" opacity=".55" filter="url(#wg${seed})"/></svg>`;}
+
+/* ---------------- NAV ---------------- */
+function renderNav(){
+  $("#links").innerHTML=ROUTES.map((r,i)=>`<li><a href="${r.hash}" data-r="${r.id}"><span class="num">${pad(i)}</span>${t(r.nav)}</a></li>`).join("")+`<span class="ind" id="ind"></span>`;
+  $$("#links a").forEach(a=>a.addEventListener("click",()=>document.body.classList.remove("menu-open")));
+  $$("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  $$("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+  document.documentElement.lang=LANG; movePill(); moveInd();
+}
+function moveInd(){const a=$(`#links a[data-r="${CUR_ROUTE}"]`),ind=$("#ind");if(!ind)return;
+  $$("#links a").forEach(x=>x.classList.toggle("active",x===a));
+  if(!a){ind.style.opacity=0;return;} ind.style.opacity=1;ind.style.width=a.offsetWidth+"px";ind.style.transform=`translateX(${a.offsetLeft}px)`;}
+function movePill(){const b=$(`#lang button[data-lang="${LANG}"]`),p=$("#lang .pill");p.style.width=b.offsetWidth+"px";p.style.transform=`translateX(${b.offsetLeft-3}px)`;}
+
+/* ---------------- ROUTER + CURTAIN ---------------- */
+let CUR_ROUTE=null,SUB=null,FIRST=true;
+function parse(){const h=location.hash||"#/";const parts=h.replace(/^#\/?/,"").split("/");const id=parts[0]||"home";
+  return {id:ALLR.some(r=>r.id===id)?id:"home",sub:parts[1]||null};}
+function navigate(){
+  const {id,sub}=parse();
+  if(id===CUR_ROUTE&&id==="field-trip"&&sub&&sub!==SUB){SUB=sub;setRegion(sub);return;}
+  if(id===CUR_ROUTE&&!FIRST)return;
+  const r=ALLR.find(x=>x.id===id);
+  if(FIRST){FIRST=false;CUR_ROUTE=id;SUB=sub;render();window.scrollTo(0,0);return;}
+  const cu=$("#curtain");$("#curtainLbl").innerHTML=`${r.kanji}<small>${LANG==="ja"?I18N.en[r.nav]:t(r.nav)}</small>`;
+  cu.classList.add("close");
+  setTimeout(()=>{CUR_ROUTE=id;SUB=sub;closeViewer(true);render();window.scrollTo(0,0);
+    setTimeout(()=>cu.classList.remove("close"),380);},780);
+}
+addEventListener("hashchange",navigate);
+
+function render(){
+  const app=$("#app");
+  const map={booth:viewBooth,home:viewHome,"field-trip":viewTrip,"special-class":viewClass,people:viewPeople,films:viewFilms};
+  app.innerHTML=`<div class="view" id="view">${map[CUR_ROUTE]()}</div>`;
+  ({booth:afterBooth,home:afterHome,"field-trip":afterTrip,"special-class":afterClass,people:afterPeople,films:afterFilms})[CUR_ROUTE]();
+  moveInd(); observe();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$("#view").classList.add("in")));
+  $("#nav").classList.toggle("solid",CUR_ROUTE!=="home");
+}
+function nextPage(){const i=ROUTES.findIndex(r=>r.id===CUR_ROUTE),n=ROUTES[(i+1)%ROUTES.length];
+  return `<a class="next-page wrap" href="${n.hash}"><small>${t("nextChapter")} — ${pad((i+1)%ROUTES.length)}</small><h2>${t(n.nav)} →</h2></a>`;}
+function pageHead(i,key,jp,lead){return `<section class="page-head"><div class="wrap"><div class="idx">${pad(i)}</div><h1><span class="jp">${LANG==="ja"?I18N.en[key]:jp}</span><span class="line"><span>${t(key)}</span></span></h1><p class="lead rv">${t(lead)}</p></div></section>`;}
+
+/* ---------------- PHOTO BOOTH PAGE ---------------- */
+const ALL_BOOTH=()=>[...BOOTH.map(b=>b[0]),...BOOTH_MORE];
+function viewBooth(){
+  return `<section class="page-head"><div class="wrap"><div class="idx">${LANG==="ja"?"みんなで":"All of us"}</div><h1><span class="line"><span>Photo Booth</span></span></h1><p class="lead">${LANG==="ja"?"旅とワークショップの集合写真、すべて。":"Every group photo from the trips and workshops."}</p></div></section>
+  <section class="booth"><div class="wrap"><div class="booth-grid all">${ALL_BOOTH().map((p,i)=>`<figure class="rv" data-i="${i}"><img src="${FULL(p)}" alt="" loading="lazy" decoding="async"></figure>`).join("")}</div>
+  <div class="booth-more"><a href="#/">← ${LANG==="ja"?"トップへ戻る":"Back to Overview"}</a></div></div></section>`;
+}
+function afterBooth(){
+  const figs=$$(".booth-grid.all figure"),rem=figs.length%8,tail=figs.slice(figs.length-rem);
+  const plans={1:["w4h2"],2:["w2h2","w2h2"],3:["w2h2","w1h2","w1h2"],4:["w2h2","w1h1","w1h1","w2h1"],5:["w2h2","w1h1","w1h1","w1h1","w1h1"],6:["w2h2","w1h1","w1h1","w2h1","w2h1","w2h1"],7:["w2h2","w1h1","w1h1","w2h1","w1h1","w2h1","w1h1"]};
+  if(rem&&plans[rem])tail.forEach((f,i)=>f.classList.add("t-"+plans[rem][i]));$$(".booth-grid.all figure").forEach(f=>f.onclick=()=>openLB(ALL_BOOTH(),+f.dataset.i));}
+/* simple fullscreen lightbox */
+let LB={list:[],i:0};
+function openLB(list,i){LB.list=list;let el=$("#lb");
+  if(!el){document.body.insertAdjacentHTML("beforeend",`<div class="lb" id="lb"><img id="lbImg" alt=""><button class="lb-x" id="lbX" aria-label="Close">×</button><button class="lb-a l" id="lbP" aria-label="Previous">←</button><button class="lb-a r" id="lbN" aria-label="Next">→</button><span class="lb-c" id="lbC"></span></div>`);el=$("#lb");
+    $("#lbX").onclick=closeLB;$("#lbP").onclick=e=>{e.stopPropagation();lbGo(LB.i-1);};$("#lbN").onclick=e=>{e.stopPropagation();lbGo(LB.i+1);};
+    el.onclick=e=>{if(e.target===el)closeLB();};
+    let x0=null;el.addEventListener("pointerdown",e=>x0=e.clientX);el.addEventListener("pointerup",e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40)lbGo(LB.i+(d<0?1:-1));});
+    document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("open"))return;if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")lbGo(LB.i+1);if(e.key==="ArrowLeft")lbGo(LB.i-1);});}
+  lbGo(i);el.classList.add("open");document.documentElement.style.overflow="hidden";}
+function lbGo(i){const n=LB.list.length;LB.i=(i+n)%n;const im=$("#lbImg");im.classList.add("fade");const src=FULL(LB.list[LB.i]);const pre=new Image();pre.onload=()=>{im.src=src;im.classList.remove("fade");};pre.src=src;$("#lbC").textContent=`${pad(LB.i+1)} / ${pad(n)}`;}
+function closeLB(){$("#lb").classList.remove("open");document.documentElement.style.overflow="";}
+
+/* ---------------- HOME ---------------- */
+const BOOTH_MORE=["gpm-1u6a5310.jpg", "gpm-f192e24b83.jpg", "gpm-993bdf5f1c.jpg", "gpm-1521.jpg", "gpm-8b554c3bae.jpg", "gpm-a329152d17.jpg", "gpm-c17da15ea5.jpg", "gpm-2bf8c05846.jpg", "gpm-4df8770c01.jpg", "gpm-4673.jpg", "gpm-4706.jpg", "gpm-4708.jpg", "gpm-4714.jpg", "gpm-4716.jpg", "gpm-4717.jpg", "gpm-4721.jpg", "gpm-4726.jpg", "gpm-4730.jpg", "gpm-4732.jpg", "gpm-4757.jpg", "gpm-4758.jpg", "gpm-4759.jpg", "gpm-4760.jpg", "gpm-4770.jpg", "gpm-4778.jpg", "gpm-4779.jpg", "gpm-4780.jpg", "gpm-4781.jpg", "gpm-4787.jpg", "gpm-9livephoto.jpg", "gpm-48290ef7e7.jpg", "gpm-42e39632a5.jpg", "gpm-1884ff8e03.jpg", "gpm-3b22cd7110.jpg", "gpm-bba961ad99.jpg", "gpm-img1943.jpg", "gpm-img2205.jpg", "gpm-img2480.jpg", "gpm-img4384.jpg", "gpm-img4416.jpg", "gpm-img4536.jpg", "gpm-img8537.jpg", "gpm-29464c4494.jpg", "gpm-birthday.jpg", "gpm-4f093c6c4f.jpg", "gpm-e662ea05fc.jpg", "gpm-238a3ed7ca.jpg"];
+const BOOTH=[["gp-teamlab.jpg", "teamLab Borderless", "09.10"], ["gp-teamlab1.jpg", "teamLab Borderless", "09.10"], ["gp-kickoff.jpg", "Kick-off · TUB", "09.11"], ["gp-kickoff-workshop.jpg", "Kick-off workshop", "09.11"], ["gp-hida.jpg", "HIDA", "09.14"], ["gp-hida1.jpg", "HIDA showroom", "09.14"], ["gp-hida2.jpg", "HIDA Gakusha", "09.14"], ["gp-hida3.jpg", "Hida", "09.15"], ["gp-huraham-hida.jpg", "Murahan", "09.16"], ["gp-hida4.jpg", "Takayama", "09.16"], ["gp-hida5.jpg", "Takayama", "09.16"], ["gp-aoyama.jpg", "Aoyama", "09.22"], ["gp-omotesando.jpg", "Omotesando", "09.22"], ["gp-omotesando1.jpg", "Omotesando", "09.22"], ["gp-shimokitazawa-1.jpg", "Shimokitazawa", "09.30"], ["gp-shinkiba.jpg", "Shinkiba", "10.07"], ["gp-metal.jpg", "Metal Workshop", "10.23"], ["gp-pennybirthday.jpg", "Penny's birthday", ""], ["gp-img-2868.jpg", "Nature of Wood", ""], ["gp-img-5266.jpg", "Nature of Wood", ""], ["gp-shitennoji.jpg", "Shitennōji", "11.03"], ["gp-carpentry-museum-1.jpg", "Takenaka Carpentry Tools Museum", "11.05"], ["gp-kobe.jpg", "Kobe", "11.05"], ["gp-kyoto1.jpg", "Kyoto", "11.06"], ["gp-kyoto2.jpg", "Kyoto", "11.06"], ["gp-oke2.jpg", "Shin-Yoko Base", "11.15"], ["gp-koma.jpg", "Koma", ""], ["gp-koma1.jpg", "Koma", ""]];
+const KV=[["kongogumi-x6j9a8718.jpg", "", ["Temple joinery, Kongō Gumi", "金剛組の組物"], ["Osaka · 11.04", "大阪 · 11月4日"]], ["best-ruby18t1425213.jpg", "", ["Timber frame, HidaKuma Base", "ヒダクマベースの木組み"], ["Hida · 09.15", "飛騨 · 9月15日"]], ["yawaiya-lingimg2490.jpg", "", ["Wooden vault, Yawai-ya", "ヤワイヤの木の天井"], ["Hida · 09.15", "飛騨 · 9月15日"]], ["moare-dustinz308798.jpg", "", ["A wood-lattice lamp, MOARE", "MOARE の木組みの照明"], ["Hida · 09.15", "飛騨 · 9月15日"]], ["sunday-0681.jpg", "", ["Roof beams in Takayama", "高山の梁"], ["Hida · 09.13", "飛騨 · 9月13日"]], ["kongogumi-x6j9a8724.jpg", "", ["Bracket sets in cypress", "檜の組物"], ["Osaka · 11.04", "大阪 · 11月4日"]], ["gakusha-0769.jpg", "", ["Timber boards, HIDA Gakusha", "HIDA 学舎の板材"], ["Hida · 09.14", "飛騨 · 9月14日"]], ["tue-0822.jpg", "", ["Wooden lattice window", "木の格子窓"], ["Hida · 09.15", "飛騨 · 9月15日"]], ["timestyle-0493.jpg", "", ["Oak shelving, TIME & STYLE", "TIME & STYLE のオーク棚"], ["Tokyo · 09.11", "東京 · 9月11日"]], ["kongogumi-x6j9a8711.jpg", "", ["Carved sign, Kongō Gumi workshop", "金剛組 匠夢工房の木彫看板"], ["Osaka · 11.04", "大阪 · 11月4日"]], ["best-ruby8t14252145.jpg", "", ["Cedar wall, HIDA", "HIDA の杉の壁"], ["Hida · 09.14", "飛騨 · 9月14日"]]];
+const destOf=p=>Object.keys(C.dest).find(k=>C.dest[k].photos.includes(p));
+function viewHome(){
+  const nDays=C.regions.reduce((a,r)=>a+r.days.length,0);
+  const nVisits=C.regions.reduce((a,r)=>a+r.days.reduce((b,d)=>b+d.items.filter(it=>/<b>/.test(it[1])).length,0),0);
+  const word="Nature of Wood".split("").map((c,i)=>`<span style="transition-delay:${.3+i*.05}s">${c===" "?"&nbsp;":c}</span>`).join("");
+  return `
+  <section class="kv" id="kv">
+    
+    <div class="kv-track" id="kvTrack">${KV.map((k,i)=>`<figure class="kv-item" data-i="${i}"><img src="${THUMB(k[0]).replace("thumb","full")}" alt="" ${i>2&&i<KV.length-2?'loading="lazy"':""}></figure>`).join("")}</div>
+    <button class="kv-arrow l" id="kvPrev" aria-label="Previous"><svg width="14" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor"><path d="M15 6H1M6 1L1 6l5 5"/></svg></button>
+    <button class="kv-arrow r" id="kvNext" aria-label="Next"><svg width="14" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor"><path d="M1 6h14M10 1l5 5-5 5"/></svg></button>
+    <div class="kv-cap" id="kvCap"><div class="kv-prog" id="kvProg"><span id="kvA">01</span><i></i><span>${pad(KV.length)}</span></div><div class="kv-name" id="kvName"></div><div class="kv-sub" id="kvSub"></div></div>
+    <div class="kv-scroll"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <section class="intro" id="intro">
+    <div class="intro-ph" id="introPh">${["hidafactory-ruby6j9a7283.jpg","gp-hida1.jpg","best-ruby18t1425213.jpg","yawaiya-lingimg2490.jpg"].map((p,i)=>`<img src="${FULL(p)}" alt="" class="${i===0?"on":""}" loading="lazy">`).join("")}</div>
+    <div class="intro-txt">
+      <div class="blk rv" data-ph="0"><p class="eyebrow">${LANG==="ja"?"Nature of Wood とは？":"What is Nature of Wood?"}</p><h2>${t("ovLead")}</h2></div>
+      <div class="blk rv" data-ph="1"><p>${t("heroLede")}</p></div>
+      <div class="blk rv" data-ph="2"><p>${t("ovP1")}</p><p style="margin-top:1.4em">${t("ovP2")}</p></div>
+      <div class="blk rv" data-ph="3"><div class="intro-stats stats">
+        <div><b class="count" data-to="${nDays}">0</b><span>${t("statDays")}</span></div>
+        <div><b class="count" data-to="${nVisits}">0</b><span>${t("statDest")}</span></div>
+        <div><b class="count" data-to="${C.classes.length}">0</b><span>${t("statClass")}</span></div>
+        <div><b class="count" data-to="${PHOTO_COUNT}">0</b><span>${t("statPhotos")}</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="chapters"><div class="wrap">
+    <div class="ttl rv"><p>${LANG==="ja"?"目次":"Contents"}</p><h2>Chapters</h2></div>
+    ${ROUTES.slice(1).map((r,i)=>`<a class="chapter rv" href="${r.hash}" data-img="${r.img}"><span class="n">(0${i+1})</span><h2>${t(r.nav)}<small>${r.kanji}</small></h2><p>${t(["","ch_trip","ch_class","ch_people","ch_films"][i+1])}</p><span class="go"><svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="#2b2824" stroke-width="1"><path d="M1 5h8M5.5 1.5L9 5 5.5 8.5"/></svg></span></a>`).join("")}
+  </div></section>
+  <section class="booth"><div class="wrap">
+    <div class="ttl rv"><p>${LANG==="ja"?"みんなで":"All of us"}</p><h2>Photo Booth</h2></div>
+    <div class="booth-grid">${BOOTH.slice(0,8).map((b,i)=>`<figure class="rv" data-i="${i}"><img src="${FULL(b[0])}" alt="" loading="lazy" decoding="async"><figcaption><span>${b[2]}</span>${b[1]}</figcaption></figure>`).join("")}</div>
+    <div class="booth-more rv"><a href="#/booth">${LANG==="ja"?"もっと見る":"More"} <span>(${BOOTH.length+BOOTH_MORE.length})</span> →</a></div>
+  </div></section>
+  <section class="thanks"><div class="wrap">
+    <div class="ttl rv"><p>${LANG==="ja"?"感謝を込めて":"With gratitude"}</p><h2>Thank You</h2></div>
+    <p class="thanks-lead rv">${LANG==="ja"?"ご協力いただいた皆さまに、心より感謝いたします。":"Special thanks to the teams at:"}</p>
+    <div class="thanks-list"><ul class="rv"><li>HIDA</li><li>Hidakuma</li><li>MOARE</li><li>Murahan</li></ul><ul class="rv"><li>Tanabe Chikuunsai IV <i>四代田辺竹雲斎</i></li><li>Kongo Gumi <i>金剛組</i></li><li>Takenaka Carpentry Tools Museum</li></ul><ul class="rv"><li>SODA Foundation &amp; Shin Yoko Base</li><li>Nakagawa Mokkougei Hira Kobo</li></ul><ul class="rv"><li>Sagami Daiku Dougu Kan</li></ul></div>
+  </div></section>
+  <div class="strip rv"><div class="strip-track" id="stripTrack"></div></div>
+  ${nextPage()}`;
+}
+let KVI=0,KVT=null;
+function kvLayout(){
+  const n=KV.length;
+  $$("#kvTrack .kv-item").forEach(el=>{let d=+el.dataset.i-KVI;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d);
+    el.style.transform=`translateX(${d*100}%)`;el.style.filter="none";el.style.opacity=a>1?0:1;el.style.zIndex=a>1?0:10-a;
+    el.style.transition=a>1?"none":"";el.style.pointerEvents=d===0?"auto":"none";});
+}
+function kvGo(i){const n=KV.length;KVI=(i+n)%n;kvLayout();
+  const cap=$("#kvCap");if(!cap)return;cap.classList.add("swap");
+  setTimeout(()=>{if(!$("#kvName"))return;const k=KV[KVI];$("#kvName").textContent=L(k[2]);$("#kvSub").textContent=L(k[3]);$("#kvA").textContent=pad(KVI+1);cap.classList.remove("swap");},350);
+  const pr=$("#kvProg");pr.classList.remove("run");void pr.offsetWidth;pr.classList.add("run");
+  clearTimeout(KVT);KVT=setTimeout(()=>{if(CUR_ROUTE==="home"&&!document.hidden)kvGo(KVI+1);},5200);}
+function afterHome(){
+  $$(".booth-grid figure").forEach(f=>f.onclick=()=>openLB(BOOTH.slice(0,8).map(b=>b[0]),+f.dataset.i));
+  kvGo(KVI);
+  $$("#kvTrack .kv-item").forEach(el=>el.onclick=()=>{const i=+el.dataset.i;if(i===KVI){const k=destOf(KV[i][0]);if(k)openDest(k,Math.max(0,C.dest[k].photos.indexOf(KV[i][0])));}else kvGo(i);});
+  $("#kvPrev").onclick=()=>kvGo(KVI-1);$("#kvNext").onclick=()=>kvGo(KVI+1);
+  let x0=null;const kv=$("#kv");kv.addEventListener("pointerdown",e=>{x0=e.clientX;});kv.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)kvGo(KVI+(dx<0?1:-1));});
+  // sticky photo follows the text blocks
+  const imgs=$$("#introPh img");
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.ph;imgs.forEach((im,j)=>im.classList.toggle("on",j===k));}}),{rootMargin:"-45% 0px -45% 0px"});
+  $$(".intro-txt .blk").forEach(b=>ob.observe(b));
+  const list=Object.entries(C.dest).flatMap(([k,d])=>d.photos.slice(0,3).map(p=>({k,p})));
+  const html=list.map(x=>`<img src="${THUMB(x.p)}" alt="" loading="lazy" data-k="${x.k}" data-p="${x.p}">`).join("");
+  $("#stripTrack").innerHTML=html+html;
+  $$("#stripTrack img").forEach(im=>im.onclick=()=>openDest(im.dataset.k,C.dest[im.dataset.k].photos.indexOf(im.dataset.p)));
+  const fl=$("#floatImg");
+  $$(".chapter").forEach(c=>{c.addEventListener("mouseenter",()=>{fl.innerHTML=`<img src="${THUMB(c.dataset.img)}" alt="">`;fl.classList.add("on");});c.addEventListener("mouseleave",()=>fl.classList.remove("on"));});
+}
+addEventListener("resize",()=>{if(CUR_ROUTE==="home")kvLayout();});
+
+/* rings */
+function drawRings(){const svg=$("#ringSvg");if(!svg)return;let out="";const N=22;
+  for(let i=1;i<=N;i++){const r=Math.pow(i/N,.92)*185,pts=[],seg=90,cx=Math.sin(i*.3)*6*(1-i/N)+8*(1-i/N),cy=-6*(1-i/N);
+    for(let k=0;k<=seg;k++){const a=k/seg*Math.PI*2,w=1+.035*Math.sin(a*3+i*.7)+.02*Math.sin(a*7+i);pts.push([cx+Math.cos(a)*r*w,cy+Math.sin(a)*r*w*.97]);}
+    out+=`<path d="M${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join("L")}Z" ${i===1?'class="heart"':''}/>`;}
+  out+=`<path class="crack" d="M10,-8 L60,-30 L95,-36 L140,-58 L176,-70"/>`;svg.innerHTML=out;
+  $$("path",svg).forEach((p,i)=>{const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.style.transition=`stroke-dashoffset ${2.2+i*.04}s cubic-bezier(.16,1,.3,1) ${.15+i*.06}s`;});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$("path",svg).forEach(p=>p.style.strokeDashoffset=0)));}
+
+/* ---------------- FIELD TRIP ---------------- */
+function viewTrip(){
+  return `${pageHead(1,"tripTitle","旅程","tripLead")}
+  <section><div class="wrap">
+    <div class="tabs rv" id="tabs">${C.regions.map(r=>`<button data-r="${r.id}">${L(r.name)}<small>${L(r.dates)}</small></button>`).join("")}<span class="bar" id="tbar"></span></div>
+    <div class="fade-swap" id="regionBody"></div>
+  </div></section>
+  <div style="height:80px"></div>${nextPage()}`;
+}
+let REGION="tokyo";
+function afterTrip(){
+  const body=$("#regionBody");body.innerHTML=C.regions.map(regionHTML).join("");wireRegion();observe();
+  $$(".rv",body).forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add("in");});
+  const bar=$("#tbar");const mark=id=>{REGION=id;$$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.r===id));const b=$("#tabs button.on");if(b){bar.style.width=b.offsetWidth+"px";bar.style.transform=`translateX(${b.offsetLeft}px)`;}};
+  $$("#tabs button").forEach(b=>b.onclick=()=>{const el=$("#reg-"+b.dataset.r);scrollTo({top:el.getBoundingClientRect().top+scrollY-110,behavior:"smooth"});history.replaceState(null,"","#/field-trip/"+b.dataset.r);});
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(e.target.dataset.r);}),{rootMargin:"-30% 0px -60% 0px"});
+  $$(".region-block").forEach(x=>ob.observe(x));
+  mark("tokyo");
+  if(SUB&&$("#reg-"+SUB)&&SUB!=="tokyo")setTimeout(()=>{const el=$("#reg-"+SUB);scrollTo({top:el.getBoundingClientRect().top+scrollY-110});},60);
+}
+function setRegion(id){const el=$("#reg-"+id);if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-110,behavior:"smooth"});}
+function dayPhotos(d){const keys=[...new Set([...d.items.map(it=>it[3]).filter(k=>k&&(k[0]==="@"||C.dest[k])),...d.cards])];
+  return keys.flatMap(k=>{if(k[0]==="@"){const c=C.classes.find(c=>c.id===k.slice(1));return c?c.photos.filter(p=>!ISV(p)).map(p=>({k,p})):[];}return C.dest[k].photos.map(p=>({k,p}));});}
+const KNAME=k=>k[0]==="@"?L(C.classes.find(c=>c.id===k.slice(1)).title):L(C.dest[k].name);
+function regionHTML(r){
+  return `<div class="region-block" id="reg-${r.id}" data-r="${r.id}"><div class="region-intro rv"><h2>${L(r.name)}<small>${r.kana} · ${L(r.dates)}</small></h2><p>${L(r.intro)}</p></div>
+  <section class="tl trip-tl">
+    <aside class="tl-nav"><ol>${r.days.map((d,i)=>`<li data-i="${i}"><span class="tl-dt">${d.d.replace(".","/")}</span><span class="tl-dot"></span><span class="tl-nm">${L(d.title)}</span></li>`).join("")}</ol></aside>
+    <div class="tl-main">${r.days.map((d,i)=>{const ph=dayPhotos(d),[m,dd]=d.d.split(".");return `
+      <article class="tl-it" id="day-${r.id}-${i}" data-i="${i}">
+        <figure class="tl-ph ${ph.length?"":"empty"}">${ph.length?ph.map((x,j)=>`<img ${j?"data-src":"src"}="${FULL(x.p)}" data-k="${x.k}" data-p="${x.p}" alt="" ${j?"":'loading="lazy"'} decoding="async" class="${j?"":"on"}">`).join("")+`<span class="tl-cnt"><b>01</b> / ${pad(ph.length)}<em>${KNAME(ph[0].k)}</em></span>`:`<span class="tl-ph-k">${dd}</span><span class="tl-ph-n">${t("noPhotos")}</span>`}</figure>
+        <div class="tl-tx rv"><p class="tl-meta">${dd?`<span>${m}.${dd}</span>`:""}${L(d.w)}</p><h3>${L(d.title)}</h3>
+          <ul class="tl-sched">${d.items.map(it=>{const txt=LANG==="ja"?it[2]:it[1],key=it[3]||"";const has=key&&(key[0]==="@"||C.dest[key]);
+            return `<li class="${has?'has':''}" ${has?`data-k="${key}"`:""}><span class="t">${it[0]}</span><span class="x">${txt}${has?' <i>↗</i>':""}</span></li>`;}).join("")}</ul></div>
+      </article>`;}).join("")}
+    </div>
+  </section></div>`;
+}
+function miniCard(k){const d=C.dest[k],ph=d.photos,n=Math.min(ph.length,6);
+  return `<div class="mini rv" data-k="${k}"><div class="ph">${ph.length?`<img src="${THUMB(ph[0])}" alt="" loading="lazy">`+ph.slice(1,n).map(p=>`<img class="alt" data-src="${THUMB(p)}" alt="">`).join(""):grain(k.length)}
+    ${n>1?`<div class="ticks">${"<i></i>".repeat(n)}</div>`:""}<span class="cnt">${ph.length} ${t("photos")}</span></div><h4>${L(d.name)}</h4><span>${L(d.type)}</span></div>`;}
+function scrub(el){const ph=$(".ph",el),alts=$$("img.alt",ph),ticks=$$(".ticks i",ph);if(!alts.length)return;
+  ticks[0]&&ticks[0].classList.add("on");
+  ph.addEventListener("mouseenter",()=>alts.forEach(a=>{if(a.dataset.src){a.src=a.dataset.src;delete a.dataset.src;}}));
+  ph.addEventListener("mousemove",e=>{const r=ph.getBoundingClientRect(),k=Math.min(alts.length,Math.floor((e.clientX-r.left)/r.width*(alts.length+1)));
+    alts.forEach((a,j)=>a.classList.toggle("show",j===k-1));ticks.forEach((tk,j)=>tk.classList.toggle("on",j===k));});
+  ph.addEventListener("mouseleave",()=>{alts.forEach(a=>a.classList.remove("show"));ticks.forEach((tk,j)=>tk.classList.toggle("on",j===0));});}
+function wireRegion(){
+  $$("#regionBody .tl-sched li.has").forEach(li=>li.onclick=()=>{const k=li.dataset.k;if(k[0]==="@")openClassById(k.slice(1));else openDest(k,0);});
+  $$("#regionBody .region-block").forEach(blk=>{const rid=blk.dataset.r;const items=$$(".tl-nav li",blk);
+    items.forEach(li=>li.onclick=()=>{const el=$("#day-"+rid+"-"+li.dataset.i);scrollTo({top:el.getBoundingClientRect().top+scrollY-90,behavior:"smooth"});});
+    const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;items.forEach((l,j)=>l.classList.toggle("on",j===i));e.target.classList.add("seen");}}),{rootMargin:"-40% 0px -50% 0px"});
+    $$(".tl-it",blk).forEach(a=>ob.observe(a));});
+  $$("#regionBody .tl-ph").forEach(f=>{const imgs=$$("img",f);if(!imgs.length)return;let k=0;const cnt=$(".tl-cnt b",f),nm=$(".tl-cnt em",f);
+    const show=j=>{k=j;wake(imgs[k]);wake(imgs[k+1]);imgs.forEach((m,x)=>m.classList.toggle("on",x===k));cnt.textContent=pad(k+1);nm.textContent=KNAME(imgs[k].dataset.k);};
+    if(imgs.length>1)f.addEventListener("mousemove",e=>{const r=f.getBoundingClientRect();const j=Math.min(imgs.length-1,Math.floor((e.clientX-r.left)/r.width*imgs.length));if(j!==k)show(j);});
+    f.onclick=()=>{const im=imgs[k],kk=im.dataset.k;if(kk[0]==="@"){const i=C.classes.findIndex(c=>c.id===kk.slice(1));openClass(i,C.classes[i].photos.indexOf(im.dataset.p));}else openDest(kk,C.dest[kk].photos.indexOf(im.dataset.p));};});
+}
+
+/* ---------------- SPECIAL CLASS ---------------- */
+function viewClass(){
+  return `${pageHead(2,"classTitle","特別授業","classLead")}
+  <section class="tl wrap">
+    <aside class="tl-nav"><ol>${C.classes.map((c,i)=>`<li data-i="${i}"><span class="tl-dt">${L(c.date)}</span><span class="tl-dot"></span><span class="tl-nm">${L(c.title)}</span></li>`).join("")}</ol></aside>
+    <div class="tl-main">${C.classes.map((c,i)=>`
+      <article class="tl-it" id="cls-${i}" data-i="${i}">
+        <figure class="tl-ph ${c.photos.length?"":"empty"}" data-i="${i}">${c.photos.length?c.photos.map((p,j)=>MEDIA(p,`class="${j?"":"on"}"`,j>0)).join("")+(c.photos.length>1?`<span class="tl-cnt"><b>01</b> / ${pad(c.photos.length)}</span>`:""):`<span class="tl-ph-k">${pad(i+1)}</span><span class="tl-ph-n">${t("noPhotos")}</span>`}</figure>
+        <div class="tl-tx rv"><p class="tl-meta"><span>(${pad(i+1)})</span>${L(c.date)} · ${L(c.place)}</p><h3>${L(c.title)}</h3><p class="tl-d">${L(c.desc)}</p><p class="tl-h">${L(c.host)}</p></div>
+      </article>`).join("")}
+    </div>
+  </section><div style="height:120px"></div>${nextPage()}`;
+}
+function afterClass(){
+  const items=$$(".tl-nav li"),arts=$$(".tl-it");
+  items.forEach(li=>li.onclick=()=>{const el=$("#cls-"+li.dataset.i);scrollTo({top:el.getBoundingClientRect().top+scrollY-110,behavior:"smooth"});});
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;items.forEach((l,j)=>l.classList.toggle("on",j===i));e.target.classList.add("seen");}}),{rootMargin:"-40% 0px -50% 0px"});
+  arts.forEach(a=>ob.observe(a));
+  $$(".tl-ph").forEach(f=>{const imgs=$$("img,video",f);if(!imgs.length)return;let k=0;const cnt=$(".tl-cnt b",f);
+    const show=j=>{k=j;wake(imgs[k]);wake(imgs[k+1]);imgs.forEach((m,x)=>{m.classList.toggle("on",x===k);if(m.tagName==="VIDEO"){x===k?m.play().catch(()=>{}):m.pause();}});if(cnt)cnt.textContent=pad(k+1);};
+    const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=imgs[k];if(v&&v.tagName==="VIDEO"){e.isIntersecting?v.play().catch(()=>{}):v.pause();}}),{threshold:.2});vo.observe(f);
+    f.addEventListener("mouseenter",()=>{wake(imgs[1]);},{once:true});
+    if(imgs.length>1)f.addEventListener("mousemove",e=>{const r=f.getBoundingClientRect();const j=Math.min(imgs.length-1,Math.floor((e.clientX-r.left)/r.width*imgs.length));if(j!==k)show(j);});
+    f.onclick=()=>openClass(+f.dataset.i,k);});
+}
+function classItem(c){return {eyebrow:[L(c.date),L(c.place)],title:L(c.title),alt:LANG==="en"?c.title[1]:c.title[0],desc:L(c.desc),meta:[[t("date"),L(c.date)],[t("host"),L(c.host)],[t("where"),L(c.place)]],photos:c.photos};}
+function openClass(i,start){openViewer(C.classes.map(classItem),i,start||0);}
+function openClassById(id){const i=C.classes.findIndex(c=>c.id===id);if(i>=0)openClass(i,0);}
+
+/* ---------------- PEOPLE ---------------- */
+function viewPeople(){
+  const tm=C.teams;
+  return `${pageHead(3,"peopleTitle","学生と教員","peopleLead")}
+  <section><div class="wrap">
+    <div class="sec-label rv"><b>01</b>${t("teams")} · ${t("portraits")}</div>
+    <div class="tx">
+      <ol class="tx-list" id="txList">${tm.map((x,i)=>`<li class="rv" data-i="${i}" tabindex="0"><span class="n">${pad(i+1)}</span><span class="nm">${x.name}</span><span class="who">${x.members.map(m=>m[0]).join(" &amp; ")}</span><span class="th"><img src="${THUMB(x.photos[0])}" alt="" loading="lazy"></span></li>`).join("")}<span class="tx-mark" id="txMark"></span></ol>
+      <div class="tx-stage rv" id="txStage">
+        <div class="tx-photo" id="txPhoto">${tm.map((x,i)=>`<img data-i="${i}" src="${FULL(x.photos[0])}" alt="${x.name}" loading="${i<2?"eager":"lazy"}">`).join("")}<span class="tx-big" id="txBig"></span><button class="tx-open" id="txOpen">${t("openPhotos")} ↗</button></div>
+        <div class="tx-info" id="txInfo"></div>
+      </div>
+    </div>
+    <div style="height:120px"></div>
+    <div class="sec-label rv"><b>02</b>${t("faculty")}</div>
+    <div class="faculty-names">${C.faculty.names.map(f=>`<div class="rv"><b>${LANG==="ja"?f[2]:f[0]}</b><span>${LANG==="ja"?f[3]:f[1]}</span></div>`).join("")}</div>
+    <div class="fac-grid" id="facGrid">${C.faculty.photos.map((p,i)=>`<figure class="rv" data-i="${i}"><img src="${FULL(p)}" alt="" loading="lazy" decoding="async"></figure>`).join("")}</div>
+
+  </div></section><div style="height:120px"></div>${nextPage()}`;
+}
+let TEAM=0,TPH=0;
+function teamItems(){return C.teams.map((x,i)=>({eyebrow:[`${t("teams")} ${pad(i+1)}`,"Murahan · 9.16"],title:x.name,alt:x.members.map(m=>m[0]).join(" & "),
+  desc:x.members.map(m=>`${m[0]} — ${LANG==="ja"?m[2]:m[1]}`).join("\n"),meta:[[t("photos"),String(x.photos.length)]],photos:x.photos}));}
+function setTeam(i,ph){
+  const x=C.teams[i];TEAM=i;TPH=ph||0;
+  $$("#txList li").forEach(li=>li.classList.toggle("on",+li.dataset.i===i));
+  const li=$(`#txList li[data-i="${i}"]`),mk=$("#txMark");if(li&&mk){mk.style.height=li.offsetHeight+"px";mk.style.transform=`translateY(${li.offsetTop}px)`;}
+  const imgs=$$("#txPhoto img");imgs.forEach(im=>{const on=+im.dataset.i===i;if(on)im.src=THUMB(x.photos[TPH]).replace("thumb","full");im.classList.toggle("on",on);});
+  $("#txBig").textContent=pad(i+1);
+  $("#txInfo").innerHTML=`<div class="tx-head"><h3>${x.name}</h3><span>${pad(i+1)} / ${pad(C.teams.length)}</span></div>
+    <ul class="tx-mem">${x.members.map(m=>`<li><b>${m[0]}</b><i>${LANG==="ja"?m[2]:m[1]}</i></li>`).join("")}</ul>
+    <div class="tx-thumbs">${x.photos.map((p,j)=>`<button data-j="${j}" class="${j===TPH?"on":""}"><img src="${SMALL(p)}" alt=""></button>`).join("")}</div>`;
+  $$("#txInfo .tx-thumbs button").forEach(b=>{b.onmouseenter=b.onclick=()=>setTeamPhoto(+b.dataset.j);});
+}
+function setTeamPhoto(j){TPH=j;const im=$(`#txPhoto img[data-i="${TEAM}"]`);im.classList.add("swap");
+  setTimeout(()=>{im.src=FULL(C.teams[TEAM].photos[j]);im.onload=()=>im.classList.remove("swap");},180);
+  $$("#txInfo .tx-thumbs button").forEach(b=>b.classList.toggle("on",+b.dataset.j===j));}
+function afterPeople(){
+  $$("#facGrid figure").forEach(f=>f.onclick=()=>openViewer([{eyebrow:[t("faculty"),"Murahan · 9.16"],title:t("faculty"),alt:LANG==="en"?"教員":"Faculty",desc:C.faculty.names.map(n=>LANG==="ja"?`${n[2]}（${n[3]}）`:`${n[0]} — ${n[1]}`).join("\n"),meta:[],photos:C.faculty.photos}],0,+f.dataset.i));
+  const hover=matchMedia("(hover:hover)").matches;
+  $$("#txList li").forEach(li=>{const i=+li.dataset.i;
+    if(hover)li.addEventListener("mouseenter",()=>{if(i!==TEAM)setTeam(i,0);});
+    li.onclick=()=>{if(!hover||i===TEAM)openViewer(teamItems(),i,TPH);setTeam(i,i===TEAM?TPH:0);};
+    li.onkeydown=e=>{if(e.key==="Enter")openViewer(teamItems(),i,0);};});
+  $("#txPhoto").onclick=()=>openViewer(teamItems(),TEAM,TPH);
+  setTeam(Math.min(TEAM,C.teams.length-1),0);
+  addEventListener("resize",()=>{if(CUR_ROUTE==="people")setTeam(TEAM,TPH);});
+}
+
+/* ---------------- FILMS ---------------- */
+const playIcon=`<div class="play"><svg class="ring" viewBox="0 0 118 118"><text><textPath href="#circ">Play film · 映像を見る · Play film · 映像を見る ·</textPath></text></svg><span class="tri"><svg width="13" height="15" viewBox="0 0 14 16"><path d="M0 0l14 8-14 8z" fill="#1f1b17"/></svg></span></div>`;
+function viewFilms(){const id=C.film.youtubeId;
+  return `${pageHead(4,"filmsTitle","記録映像","filmsLead")}
+  <section><div class="wrap">
+    <div class="film-main rv" id="filmMain"><video src="img/video/ruby-film.mp4" poster="img/thumb/ruby-film.jpg" muted loop playsinline autoplay controls preload="metadata"></video></div>
+    <div class="film-meta rv"><div><p class="eyebrow">${t("fBy")}</p><h3>${t("fName")}</h3></div><a class="link-line" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">${t("fWatch")} ↗</a></div>
+    <div class="films-more">${C.moreFilms.map((f,i)=>`<div class="film-card rv"><div class="poster" data-f="${i}" role="button" tabindex="0"><img src="${THUMB(f.poster)}" alt="" loading="lazy">${playIcon}</div><h4>${L(f.title)}</h4><p>${L(f.note)}</p></div>`).join("")}</div>
+  </div></section>${nextPage()}`;
+}
+function afterFilms(){const fr=$("#filmMain"),id=C.film.youtubeId;
+  /* every film starts by itself: browsers only allow autoplay with the sound muted (unmute in the player) */
+  const play=(box,src)=>{if(box.querySelector("iframe"))return;box.insertAdjacentHTML("beforeend",`<iframe src="${src}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);const pl=$(".play",box);if(pl)pl.style.display="none";box.style.cursor="default";};
+  const yt=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&playsinline=1&rel=0&modestbranding=1`;
+  const boxes=[...$$(".poster").map(p=>[p,`https://drive.google.com/file/d/${C.moreFilms[+p.dataset.f].drive}/preview?autoplay=1&mute=1`])];
+  boxes.forEach(([b,src])=>b.onclick=()=>play(b,src));
+  const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const x=boxes.find(b=>b[0]===e.target);play(x[0],x[1]);ob.unobserve(e.target);}}),{threshold:.25});
+  boxes.forEach(([b])=>ob.observe(b));}
+
+/* ---------------- VIEWER ---------------- */
+let VI={items:[],i:0,idx:0,slides:[]};
+function destItem(k){const d=C.dest[k];const reg=C.regions.find(r=>r.days.some(dd=>dd.items.some(it=>it[3]===k)));const day=reg&&reg.days.find(dd=>dd.items.some(it=>it[3]===k));
+  return {eyebrow:[reg?L(reg.name):"",day?`${day.d} · ${L(day.w)}`:""],title:L(d.name),alt:LANG==="en"?d.name[1]:d.name[0],desc:L(d.desc),
+    meta:[[t("type"),L(d.type)],[t("region"),reg?L(reg.name):"—"],[t("date"),day?`${L(day.w)} ${day.d}`:"—"],[t("photos"),String(d.photos.length)]],photos:d.photos,video:d.video};}
+function openDest(k,start){const keys=Object.keys(C.dest);openViewer(keys.map(destItem),keys.indexOf(k),start);}
+function openViewer(items,i,start){VI.items=items;VI.i=i;build();go(start||0);const v=$("#viewer");v.classList.add("open");v.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$(".panel").scrollTop=0;}
+function closeViewer(silent){const v=$("#viewer");if(!v.classList.contains("open"))return;v.classList.remove("open");v.setAttribute("aria-hidden","true");document.body.style.overflow="";setTimeout(()=>{if(!v.classList.contains("open"))$("#slides").innerHTML="";},900);}
+function build(){const it=VI.items[VI.i];VI.slides=[];if(it.video)VI.slides.push({video:it.video});it.photos.forEach(p=>VI.slides.push({img:p}));if(!VI.slides.length)VI.slides.push({empty:true});
+  $("#slides").innerHTML=VI.slides.map((s,k)=>s.empty?`<div class="slide empty" data-k="${k}">${grain(VI.i+2)}<span>${t("noPhotos")}</span></div>`:s.video?`<div class="slide" data-k="${k}" data-v='${JSON.stringify(s.video)}'></div>`:(ISV(s.img)?`<div class="slide" data-k="${k}"><div class="bg" data-bg="${THUMB(s.img)}"></div><video src="${FULL(s.img)}" muted loop playsinline autoplay controls></video></div>`:`<div class="slide" data-k="${k}"><div class="bg" data-bg="${THUMB(s.img)}"></div><img data-src="${FULL(s.img)}" alt=""></div>`)).join("");
+  $("#vThumbs").innerHTML=VI.slides.length>1?VI.slides.map((s,k)=>`<button data-k="${k}">${s.img?`<img src="${SMALL(s.img)}" alt="">${ISV(s.img)?"<i class='vplay'>▶</i>":""}`:"▶"}</button>`).join(""):"";
+  $$("#vThumbs button").forEach(b=>b.onclick=()=>go(+b.dataset.k));
+  $("#vPrev").style.display=$("#vNext").style.display=VI.slides.length>1?"":"none";
+  $("#vInner").innerHTML=`<p class="eyebrow">${it.eyebrow.filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</p><h3>${it.title}</h3><div class="alt">${it.alt||""}</div>${it.desc?`<p class="desc">${it.desc}</p>`:""}
+    ${it.meta.length?`<dl>${it.meta.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join("")}</dl>`:""}
+    ${VI.items.length>1?`<div class="pn"><button data-s="-1">← ${t("prev")}</button><span style="color:var(--sugi)">${pad(VI.i+1)} / ${pad(VI.items.length)}</span><button data-s="1">${t("next")} →</button></div>`:""}<p class="keys">${t("keys")}</p>`;
+  $$("[data-s]",$("#vInner")).forEach(b=>b.onclick=()=>step(+b.dataset.s));}
+function load(k){const el=$(`.slide[data-k="${k}"]`);if(!el)return;const im=$("img[data-src]",el),bg=$(".bg[data-bg]",el);
+  if(im){im.src=im.dataset.src;im.removeAttribute("data-src");}if(bg){bg.style.backgroundImage=`url(${bg.dataset.bg})`;bg.removeAttribute("data-bg");}
+  if(el.dataset.v&&!el.querySelector("iframe")){const v=JSON.parse(el.dataset.v);el.innerHTML=`<iframe src="${v.youtube?`https://www.youtube-nocookie.com/embed/${v.youtube}?rel=0`:`https://drive.google.com/file/d/${v.drive}/preview`}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;}}
+function go(k){const n=VI.slides.length;VI.idx=(k+n)%n;[VI.idx,(VI.idx+1)%n,(VI.idx-1+n)%n].forEach(load);
+  $$(".slide").forEach(s=>s.classList.toggle("on",+s.dataset.k===VI.idx));$$("#vThumbs button").forEach(b=>b.classList.toggle("on",+b.dataset.k===VI.idx));
+  const tb=$(`#vThumbs button[data-k="${VI.idx}"]`),tr=$("#vThumbs");if(tb)tr.scrollTo({left:tb.offsetLeft-tr.clientWidth/2+tb.offsetWidth/2,behavior:"smooth"});
+  $("#vCount").innerHTML=n>1?`${pad(VI.idx+1)} <small>/ ${pad(n)}</small>`:"";$("#vbar").style.width=((VI.idx+1)/n*100)+"%";}
+function step(s){const n=VI.items.length;$("#vInner").style.opacity=0;$("#slides").style.opacity=0;
+  setTimeout(()=>{VI.i=(VI.i+s+n)%n;build();go(0);$(".panel").scrollTo({top:0,behavior:"smooth"});$("#vInner").style.opacity=1;$("#slides").style.opacity=1;},320);}
+$("#vPrev").onclick=()=>go(VI.idx-1);$("#vNext").onclick=()=>go(VI.idx+1);$("#vClose").onclick=()=>closeViewer();
+document.addEventListener("keydown",e=>{if(!$("#viewer").classList.contains("open"))return;if(e.key==="Escape")closeViewer();if(e.key==="ArrowRight")go(VI.idx+1);if(e.key==="ArrowLeft")go(VI.idx-1);});
+(()=>{let x0=null;const st=$("#stage");st.addEventListener("pointerdown",e=>{if(e.target.closest("button,iframe"))return;x0=e.clientX;});
+  st.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(VI.idx+(dx<0?1:-1));});})();
+
+/* ---------------- reveal / counters ---------------- */
+let io;
+function observe(){io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");$$(".count",e.target).forEach(el=>{if(!el.dataset.done){el.dataset.done=1;countUp(el);}});io.unobserve(e.target);}}),{threshold:.08,rootMargin:"0px 0px -5% 0px"});
+  $$(".rv:not(.in)").forEach(el=>io.observe(el));}
+function countUp(el){const to=+el.dataset.to,t0=performance.now();const tick=now=>{const p=Math.min(1,(now-t0)/1600),e=1-Math.pow(1-p,4);el.textContent=pad(Math.round(to*e));if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+
+/* ---------------- language ---------------- */
+function setLang(l){if(l===LANG)return;document.body.classList.add("swapping");
+  $$("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));const b=$(`#lang button[data-lang="${l}"]`),p=$("#lang .pill");p.style.width=b.offsetWidth+"px";p.style.transform=`translateX(${b.offsetLeft-3}px)`;
+  setTimeout(()=>{LANG=l;try{localStorage.setItem("now-lang",l)}catch(e){}const y=scrollY;renderNav();
+    const open=$("#viewer").classList.contains("open");render();scrollTo(0,y);
+    if(open){ /* rebuild text of open viewer */ const k=VI.idx;VI.items=VI.items.map(x=>x);build();go(k);}
+    $$(".rv").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add("in");});
+    requestAnimationFrame(()=>document.body.classList.remove("swapping"));},300);}
+$$("#lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* ---------------- scroll, cursor ---------------- */
+let lastY=0;
+addEventListener("scroll",()=>{const y=scrollY,nav=$("#nav");nav.classList.toggle("scrolled",y>30);
+  if(!document.body.classList.contains("menu-open")){const hid=y>lastY&&y>innerHeight*.6;nav.classList.toggle("hidden",hid);document.body.classList.toggle("nav-hidden",hid);}lastY=y;
+  const h=document.documentElement.scrollHeight-innerHeight;$("#progress").style.transform=`scaleX(${h>0?y/h:0})`;
+  const rs=$("#ringSvg");if(rs&&y<innerHeight*1.2)rs.style.transform=`rotate(${y*.04}deg)`;},{passive:true});
+addEventListener("resize",()=>{movePill();moveInd();});
+$("#menuBtn").onclick=()=>document.body.classList.toggle("menu-open");
+$("#toTop").onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"});};
+const cur=$("#cursor"),fl=$("#floatImg");let mx=-100,my=-100,cx=-100,cy=-100,fx=-100,fy=-100;
+addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;const rs=$("#rings");if(rs){const r=rs.getBoundingClientRect();if(r.bottom>0){const dx=(mx-(r.left+r.width/2))/r.width,dy=(my-(r.top+r.height/2))/r.height;rs.style.transform=`translate(${dx*-14}px,${dy*-14}px)`;}}});
+document.addEventListener("mouseover",e=>cur.classList.toggle("big",!!e.target.closest("a,button,.mini,.sched li.has,.film-main,.poster,.pair,.masonry figure,.strip img,.cls-row")));
+(function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;fx+=(mx-fx)*.1;fy+=(my-fy)*.1;cur.style.transform=`translate(${cx}px,${cy}px)`;fl.style.left=fx+"px";fl.style.top=fy+"px";requestAnimationFrame(loop);})();
+
+renderNav();navigate();
+</script>
+</body>
+</html>
